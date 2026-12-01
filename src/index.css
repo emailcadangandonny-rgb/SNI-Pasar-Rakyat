@@ -6,14 +6,14 @@
 @media print {
   @page {
     size: A4 landscape;
-    margin: 10mm 12mm;
+    margin: 8mm 10mm;
   }
 
   html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 9pt !important;
+    font-size: 8.5pt !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -22,7 +22,6 @@
     display: none !important;
   }
 
-  /* Paksa tampilan tabel desktop muncul saat cetak meski dari HP */
   .print-only-table {
     display: block !important;
   }
@@ -31,9 +30,15 @@
     display: none !important;
   }
 
-  /* Lepaskan overflow & sticky agar tabel mengalir utuh ke samping dan bawah */
   .print-reset-scroll {
     overflow: visible !important;
+  }
+
+  /* Paksa 4 kartu ringkasan sejajar 1 baris agar halaman 1 langsung memuat tabel */
+  main .grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
   }
 
   table {
@@ -46,8 +51,8 @@
     display: table-header-group !important;
   }
 
-  tr,
-  tbody {
+  /* Hanya per baris (tr) yang dijaga tidak terbelah, BUKAN seluruh tbody */
+  tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -56,8 +61,8 @@
   td {
     position: static !important;
     box-shadow: none !important;
-    padding: 5px 6px !important;
-    font-size: 8.5pt !important;
+    padding: 4px 6px !important;
+    font-size: 8pt !important;
     border: 1px solid #cbd5e1 !important;
   }
 
