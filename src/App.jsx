@@ -221,7 +221,7 @@ export default function App() {
           {!sidebarCollapsed && (
             <div className="min-w-0">
               <div className="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded text-[10px] font-semibold text-amber-300 mb-1.5">
-                Dit. Standalitu • Ditjen PKTN
+                Panduan Teknis Pasar Rakyat
               </div>
               <h1 className="text-base font-extrabold tracking-tight leading-snug">
                 Referensi Standar SNI Pasar Rakyat
@@ -294,10 +294,10 @@ export default function App() {
               <div className="pt-1">
                 <div className="p-3.5 rounded-2xl bg-gradient-to-br from-teal-900/90 to-slate-900 border border-teal-500/30 space-y-2">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                    Sistem Evaluasi dan Pendampingan
+                    Sistem Evaluasi Mandiri
                   </div>
                   <p className="text-[11px] text-slate-200 leading-relaxed">
-                    Lakukan <strong>Gap Analysis Mandiri</strong> (Pemda) atau <strong>Pendampingan Pasar</strong> (Dit. Standalitu).
+                    Lakukan <strong>Gap Analysis</strong> kesiapan pemenuhan kriteria SNI Pasar Rakyat.
                   </p>
                   <a
                     href={APP2_GAP_ANALYSIS_URL}
@@ -366,9 +366,6 @@ export default function App() {
                 {activeMenu === '2025' && 'SNI 8152:2025 — Pasar Rakyat (Kep. BSN No. 628/KEP/BSN/11/2025)'}
                 {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Norma Penilaian (2021 vs 2025)'}
               </h2>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI
-              </p>
             </div>
 
             {/* TOMBOL UNDUH DOKUMEN (PDF, DOCX, XLSX) */}
@@ -849,7 +846,7 @@ export default function App() {
                 {onlyMutu3 ? ' (Khusus Syarat Mutu 3 pada SNI 8152:2025)' : ''}
               </div>
 
-              {/* TAMPILAN MOBILE PERBANDINGAN (Lencana Mutu 3 hanya di Blok 2025) */}
+              {/* TAMPILAN MOBILE PERBANDINGAN */}
               <div className="md:hidden space-y-3">
                 {filteredKriteria.map((item) => {
                   const isMutu3 = MUTU_3_NOS.has(item.no);
@@ -865,7 +862,7 @@ export default function App() {
                       </div>
                       <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
 
-                      {/* Blok 2021 (Tanpa Mutu 3) */}
+                      {/* Blok 2021 */}
                       <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
                         <div className="flex items-center justify-between">
                           <span className="font-extrabold text-slate-700">SNI 8152:2021</span>
@@ -900,7 +897,7 @@ export default function App() {
                         )}
                       </div>
 
-                      {/* Blok 2025 (Dengan Lencana Mutu 3 jika berlaku) */}
+                      {/* Blok 2025 */}
                       <div className="p-2.5 rounded-lg bg-teal-50/50 border border-teal-200 space-y-1.5 text-[11px]">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <div className="flex items-center gap-1.5">
@@ -946,7 +943,7 @@ export default function App() {
                 })}
               </div>
 
-              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN (Lencana Mutu 3 hanya di Baris 2025) */}
+              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN */}
               <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
@@ -1060,8 +1057,22 @@ export default function App() {
           )}
         </main>
 
-        <footer className="px-4 sm:px-6 py-4 text-center text-xs text-slate-400 border-t border-slate-200/70">
-          Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI
+        <footer className="px-4 sm:px-6 py-4 text-center text-[11px] text-slate-400 border-t border-slate-200/70 space-y-1">
+          <p className="max-w-3xl mx-auto leading-relaxed">
+            Referensi SNI 8152:2021 dan SNI 8152:2025 — Disusun untuk keperluan referensi kerja pribadi (bukan publikasi resmi instansi). Acuan resmi tetap merujuk pada naskah standar yang ditetapkan oleh Badan Standardisasi Nasional (BSN).
+          </p>
+          <p className="text-[10px] text-slate-400/90">
+            created by{' '}
+            <a
+              href="https://instagram.com/donnyadityawarman"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-600 hover:underline transition-colors"
+            >
+              DA
+            </a>{' '}
+            @2026
+          </p>
         </footer>
       </div>
 

@@ -270,8 +270,9 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
       spacing: { after: 240 },
       children: [
         new TextRun({
-          text: 'Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI',
-          size: 18,
+          text: 'Referensi SNI 8152:2021 dan SNI 8152:2025 — Disusun untuk keperluan referensi kerja pribadi (bukan publikasi resmi instansi). Acuan resmi tetap merujuk pada naskah standar yang ditetapkan oleh Badan Standardisasi Nasional (BSN).',
+          size: 16,
+          italics: true,
           color: '475569',
           font: 'Calibri',
         }),
