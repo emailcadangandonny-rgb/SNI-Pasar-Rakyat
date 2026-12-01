@@ -27,6 +27,14 @@ function checkMutu3(no) {
   return MUTU_3_NOS.has(String(no));
 }
 
+// Hapus teks "(Klausul ...)" yang menempel di nama kriteria agar tidak duplikat dengan norma
+function cleanNamaKriteria(nama) {
+  if (!nama) return '-';
+  return String(nama)
+    .replace(/\s*\(Klausul\s+[^)]+\)/gi, '')
+    .trim();
+}
+
 // Pangkas frasa berulang "pada SNI 8152:2021" / "pada SNI 8152:2025"
 export function cleanNormaText(text) {
   if (!text) return '-';
@@ -54,7 +62,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
       const baseRow = {
         No: item.no,
         Kategori: item.kategori,
-        Kriteria: item.nama,
+        Kriteria: cleanNamaKriteria(item.nama),
         Klausul: d.klausul || '-',
         'Tipe I (>750)': d.t1 || '-',
         'Tipe II (501-750)': d.t2 || '-',
@@ -105,10 +113,11 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
   } else {
     const rowsCompare = [];
     filteredKriteria.forEach((item) => {
+      const namaBersih = cleanNamaKriteria(item.nama);
       rowsCompare.push({
         No: item.no,
         Kategori: item.kategori,
-        Kriteria: item.nama,
+        Kriteria: namaBersih,
         Versi: '2021',
         Klausul: item.v2021.berlaku ? item.v2021.klausul : '-',
         'Tipe I (>750)': item.v2021.berlaku ? item.v2021.t1 : item.v2021.catatan,
@@ -122,7 +131,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
       rowsCompare.push({
         No: item.no,
         Kategori: item.kategori,
-        Kriteria: item.nama,
+        Kriteria: namaBersih,
         Versi: '2025',
         Klausul: item.v2025.berlaku ? item.v2025.klausul : '-',
         'Tipe I (>750)': item.v2025.berlaku ? item.v2025.t1 : item.v2025.catatan,
@@ -233,7 +242,7 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
         new TableRow({
           children: [
             makeCell(item.no, { align: AlignmentType.CENTER }),
-            makeCell(item.nama, { bold: true }),
+            makeCell(cleanNamaKriteria(item.nama), { bold: true }),
             makeCell(d.t1),
             makeCell(d.t2),
             makeCell(d.t3),
@@ -268,13 +277,14 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
 
     filteredKriteria.forEach((item) => {
       const isMutu3 = checkMutu3(item.no);
+      const namaBersih = cleanNamaKriteria(item.nama);
 
       if (item.v2021.berlaku) {
         tableRows.push(
           new TableRow({
             children: [
               makeCell(item.no, { align: AlignmentType.CENTER }),
-              makeCell(item.nama, { bold: true }),
+              makeCell(namaBersih, { bold: true }),
               makeCell('2021', { bold: true, bg: 'E2E8F0', align: AlignmentType.CENTER }),
               makeCell(item.v2021.t1),
               makeCell(item.v2021.t2),
@@ -290,7 +300,7 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
           new TableRow({
             children: [
               makeCell(item.no, { align: AlignmentType.CENTER }),
-              makeCell(item.nama, { bold: true }),
+              makeCell(namaBersih, { bold: true }),
               makeCell('2021', { bold: true, bg: 'E2E8F0', align: AlignmentType.CENTER }),
               makeCell(item.v2021.catatan, { colSpan: 6, bg: 'F1F5F9' }),
             ],
