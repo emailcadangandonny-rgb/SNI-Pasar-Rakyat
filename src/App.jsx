@@ -168,7 +168,7 @@ export default function App() {
     {
       id: 'compare',
       label: 'Perbandingan dan Skema',
-      sub: `Komparasi ${masterData.kriteria.length} Kriteria dan Mutu 3`,
+      sub: `Komparasi ${masterData.kriteria.length} Kriteria`,
       icon: GitCompareArrows,
       group: 'Analisis Standar',
     },
@@ -364,7 +364,7 @@ export default function App() {
               <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {activeMenu === '2021' && 'SNI 8152:2021 — Pasar Rakyat (Kep. BSN No. 61/KEP/BSN/3/2021)'}
                 {activeMenu === '2025' && 'SNI 8152:2025 — Pasar Rakyat (Kep. BSN No. 628/KEP/BSN/11/2025)'}
-                {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Skema Mutu 3 (2021 vs 2025)'}
+                {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Norma Penilaian (2021 vs 2025)'}
               </h2>
               <p className="text-[11px] text-slate-500 mt-0.5">
                 Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI
@@ -495,7 +495,7 @@ export default function App() {
                       }`}
                     >
                       <Award className="w-3 h-3" />
-                      Khusus Syarat Mutu 3
+                      Khusus Syarat Mutu 3 (2025)
                     </button>
                   )}
                 </div>
@@ -826,10 +826,10 @@ export default function App() {
           {/* 2. PERBANDINGAN 2021 VS 2025 */}
           {activeMenu === 'compare' && (
             <div className="space-y-3">
-              {/* Kotak Keterangan Skema Mutu 3 pada Perbandingan */}
+              {/* Kotak Keterangan Skema Mutu 3 Khusus Versi 2025 */}
               <div className="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <strong>Skema Tahapan Awal — Mutu 3 (Usulan SNI 8152:2025):</strong> Mencakup <strong>31 kriteria minimum</strong> (100% Utama Persyaratan Umum, 100% Utama Persyaratan Pengelolaan, serta 14 kriteria inti Persyaratan Teknis).
+                  <strong>Catatan Skema Mutu 3 (Khusus SNI 8152:2025):</strong> Mencakup <strong>31 kriteria minimum</strong> (100% Utama Persyaratan Umum, 100% Utama Persyaratan Pengelolaan, serta 14 kriteria inti Persyaratan Teknis). Lencana <strong>Mutu 3</strong> ditampilkan khusus pada baris <strong>2025</strong>.
                 </div>
                 <button
                   onClick={() => setOnlyMutu3(!onlyMutu3)}
@@ -846,10 +846,10 @@ export default function App() {
 
               <div className="text-xs text-slate-500">
                 Menampilkan <strong>{filteredKriteria.length}</strong> dari <strong>{masterData.kriteria.length}</strong> kriteria perbandingan SNI 8152:2021 dan SNI 8152:2025
-                {onlyMutu3 ? ' (Khusus Syarat Mutu 3)' : ''}
+                {onlyMutu3 ? ' (Khusus Syarat Mutu 3 pada SNI 8152:2025)' : ''}
               </div>
 
-              {/* TAMPILAN MOBILE PERBANDINGAN */}
+              {/* TAMPILAN MOBILE PERBANDINGAN (Lencana Mutu 3 hanya di Blok 2025) */}
               <div className="md:hidden space-y-3">
                 {filteredKriteria.map((item) => {
                   const isMutu3 = MUTU_3_NOS.has(item.no);
@@ -862,15 +862,10 @@ export default function App() {
                         <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
                           {item.kategori.replace('Persyaratan ', '')}
                         </span>
-                        {isMutu3 && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Syarat Mutu 3
-                          </span>
-                        )}
                       </div>
                       <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
 
-                      {/* Blok 2021 */}
+                      {/* Blok 2021 (Tanpa Mutu 3) */}
                       <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
                         <div className="flex items-center justify-between">
                           <span className="font-extrabold text-slate-700">SNI 8152:2021</span>
@@ -905,10 +900,17 @@ export default function App() {
                         )}
                       </div>
 
-                      {/* Blok 2025 */}
+                      {/* Blok 2025 (Dengan Lencana Mutu 3 jika berlaku) */}
                       <div className="p-2.5 rounded-lg bg-teal-50/50 border border-teal-200 space-y-1.5 text-[11px]">
-                        <div className="flex items-center justify-between">
-                          <span className="font-extrabold text-teal-900">SNI 8152:2025</span>
+                        <div className="flex flex-wrap items-center justify-between gap-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-extrabold text-teal-900">SNI 8152:2025</span>
+                            {isMutu3 && (
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                Mutu 3
+                              </span>
+                            )}
+                          </div>
                           {item.v2025.berlaku && (
                             <div className="flex items-center gap-1">
                               {item.v2025.klausul && (
@@ -944,7 +946,7 @@ export default function App() {
                 })}
               </div>
 
-              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN */}
+              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN (Lencana Mutu 3 hanya di Baris 2025) */}
               <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
@@ -952,7 +954,7 @@ export default function App() {
                       <tr className="bg-[#0F2942] text-white">
                         <th className="p-2.5 w-10 text-center sticky left-0 z-10 bg-[#0F2942]">No</th>
                         <th className="p-2.5 min-w-[175px] max-w-[210px] sticky left-10 z-10 bg-[#0F2942] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
-                          Kriteria dan Skema
+                          Kriteria
                         </th>
                         <th className="p-2.5 w-14 text-center">Versi</th>
                         <th className="p-2.5 min-w-[95px]">Tipe I</th>
@@ -973,16 +975,9 @@ export default function App() {
                                 {item.no}
                               </td>
                               <td rowSpan="2" className="p-2.5 align-top border-r border-slate-200 min-w-[175px] max-w-[210px] sticky left-10 z-10 bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">
-                                <div className="flex flex-wrap items-center gap-1 mb-1">
-                                  <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
-                                    {item.kategori.replace('Persyaratan ', '')}
-                                  </span>
-                                  {isMutu3 && (
-                                    <span className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                      Mutu 3
-                                    </span>
-                                  )}
-                                </div>
+                                <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border mb-1 ${getKategoriBadge(item.kategori)}`}>
+                                  {item.kategori.replace('Persyaratan ', '')}
+                                </span>
                                 <div className="font-bold text-slate-900 text-xs leading-snug">{item.nama}</div>
                               </td>
                               <td className="p-2 text-center font-bold bg-slate-200/70 text-slate-700">2021</td>
@@ -1025,9 +1020,16 @@ export default function App() {
                                   <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t3}</td>
                                   <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t4}</td>
                                   <td className="p-2 align-top">
-                                    <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
-                                      {item.v2025.tingkat}
-                                    </span>
+                                    <div className="flex flex-col items-start gap-1">
+                                      <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
+                                        {item.v2025.tingkat}
+                                      </span>
+                                      {isMutu3 && (
+                                        <span className="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                          Mutu 3
+                                        </span>
+                                      )}
+                                    </div>
                                   </td>
                                   <td className="p-2 align-top text-slate-700">
                                     {item.v2025.klausul && (
