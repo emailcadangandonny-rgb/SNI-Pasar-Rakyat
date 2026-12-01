@@ -8,12 +8,9 @@ import {
 import masterData from './data/master-sni.json';
 import { exportToExcel, exportToWord } from './utils/exportHelper';
 
-// Tombol Gap Analysis otomatis tersembunyi selama VITE_APP2_URL kosong.
-// Nanti jika Aplikasi 2 sudah online, cukup isi VITE_APP2_URL di Vercel/Netlify lalu Redeploy.
 const APP2_GAP_ANALYSIS_URL = import.meta.env.VITE_APP2_URL || '';
 const SHOW_GAP_ANALYSIS_LINK = Boolean(APP2_GAP_ANALYSIS_URL);
 
-// Daftar nomor kriteria Syarat Mutu 3 (Usulan SNI 8152:2025)
 const MUTU_3_NOS = new Set([
   '2', '3', '4', '4a', '4b', '4c', '4d',
   '11', '16', '17', '18', '22', '25', '26',
@@ -26,17 +23,16 @@ export function isSyaratMutu3(no) {
 }
 
 export default function App() {
-  const [activeMenu, setActiveMenu] = useState('2025'); // '2021' | '2025' | 'compare'
-  const [subTab, setSubTab] = useState('tabel'); // 'tabel' | 'sop' | 'definisi'
+  const [activeMenu, setActiveMenu] = useState('2025');
+  const [subTab, setSubTab] = useState('tabel');
   const [selectedKategori, setSelectedKategori] = useState('Semua');
   const [selectedTingkat, setSelectedTingkat] = useState('Semua');
-  const [selectedTipe, setSelectedTipe] = useState('all'); // 'all' | 't1' | 't2' | 't3' | 't4'
+  const [selectedTipe, setSelectedTipe] = useState('all');
   const [onlyMutu3, setOnlyMutu3] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  // State Panel Geser Rujukan Klausul SNI
   const [activeClause, setActiveClause] = useState(null);
   const [copiedClause, setCopiedClause] = useState(false);
 
@@ -61,7 +57,6 @@ export default function App() {
     setTimeout(() => setCopiedClause(false), 1500);
   };
 
-  // Hitung Komposisi Utama dan Penunjang per Kategori Persyaratan
   const summaryStats = useMemo(() => {
     const vKey = activeMenu === '2021' ? 'v2021' : 'v2025';
     const categories = ['Persyaratan Umum', 'Persyaratan Teknis', 'Persyaratan Pengelolaan'];
@@ -98,7 +93,6 @@ export default function App() {
     };
   }, [activeMenu, selectedTipe, onlyMutu3]);
 
-  // Filter Tabel SNI 2021, 2025, dan Compare
   const filteredKriteria = useMemo(() => {
     const q = searchQuery.toLowerCase();
     return masterData.kriteria.filter((item) => {
@@ -193,12 +187,18 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-800 flex flex-col lg:flex-row font-sans antialiased">
       {/* Mobile Header */}
-      <div className="no-print lg:hidden bg-[#0F2942] text-white px-4 py-2.5 flex items-center justify-between sticky top-0 z-30">
-        <div className="flex items-center gap-2 font-bold text-sm">
-          <ShieldCheck className="w-5 h-5 text-amber-400" />
-          <span>Portal SNI Pasar Rakyat</span>
+      <div className="no-print lg:hidden bg-[#0F2942] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        <div className="flex items-center gap-2 font-bold text-sm truncate">
+          <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
+          <span className="truncate">
+            SNI Pasar Rakyat ({activeMenu === 'compare' ? '2021 vs 2025' : activeMenu})
+          </span>
         </div>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1.5 rounded-lg bg-white/10">
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="p-1.5 rounded-lg bg-white/10 active:bg-white/20 shrink-0"
+          aria-label="Menu"
+        >
           {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
@@ -213,7 +213,7 @@ export default function App() {
 
       {/* SIDEBAR KIRI */}
       <aside
-        className={`no-print fixed lg:sticky top-0 left-0 z-20 h-screen bg-[#0F2942] text-white flex flex-col shrink-0 transition-all duration-200 ${
+        className={`no-print fixed lg:sticky top-0 left-0 z-30 h-screen bg-[#0F2942] text-white flex flex-col shrink-0 transition-all duration-200 ${
           sidebarCollapsed ? 'lg:w-16' : 'w-64'
         } ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
@@ -237,6 +237,12 @@ export default function App() {
             className="hidden lg:flex p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 shrink-0 mx-auto"
           >
             {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+          </button>
+          <button
+            onClick={() => setSidebarOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg bg-white/10 text-slate-200 shrink-0"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -283,7 +289,6 @@ export default function App() {
             </div>
           ))}
 
-          {/* Pintu Masuk ke Aplikasi 2 (Otomatis muncul saat VITE_APP2_URL diisi) */}
           {SHOW_GAP_ANALYSIS_LINK && (
             !sidebarCollapsed ? (
               <div className="pt-1">
@@ -322,17 +327,41 @@ export default function App() {
 
         {!sidebarCollapsed && (
           <div className="p-3 border-t border-white/10 text-[10px] text-slate-400 leading-relaxed">
-            Tips: Klik lencana <strong>Klausul</strong> di tabel untuk membaca bunyi pasal asli SNI.
+            Tips: Klik lencana <strong>Klausul</strong> untuk membaca bunyi pasal asli SNI.
           </div>
         )}
       </aside>
 
       {/* AREA KONTEN KANAN */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5">
-          <div className="max-w-full mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        {/* Switcher Cepat Khusus Layar HP */}
+        <div className="no-print flex md:hidden bg-slate-100 p-1.5 gap-1 border-b border-slate-200">
+          {[
+            { id: '2021', label: 'SNI 2021' },
+            { id: '2025', label: 'SNI 2025' },
+            { id: 'compare', label: '2021 vs 2025' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveMenu(tab.id);
+                if (tab.id !== '2025') setOnlyMutu3(false);
+              }}
+              className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                activeMenu === tab.id
+                  ? 'bg-[#0F2942] text-white shadow-2xs'
+                  : 'text-slate-600 hover:bg-white/60'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <header className="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3">
+          <div className="max-w-full mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {activeMenu === '2021' && 'SNI 8152:2021 — Pasar Rakyat (Kep. BSN No. 61/KEP/BSN/3/2021)'}
                 {activeMenu === '2025' && 'SNI 8152:2025 — Pasar Rakyat (Kep. BSN No. 628/KEP/BSN/11/2025)'}
                 {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Norma Penilaian (2021 vs 2025)'}
@@ -359,7 +388,7 @@ export default function App() {
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors"
               >
                 <FileText className="w-3.5 h-3.5" />
-                Word (.docx)
+                Word
               </button>
 
               <button
@@ -368,7 +397,7 @@ export default function App() {
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
-                Excel (.xlsx)
+                Excel
               </button>
 
               {SHOW_GAP_ANALYSIS_LINK && (
@@ -387,14 +416,14 @@ export default function App() {
         </header>
 
         {/* Toolbar Pencarian dan Filter */}
-        <div className="no-print bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5">
+        <div className="no-print bg-white border-b border-slate-200 px-3.5 sm:px-6 py-2.5">
           <div className="max-w-full mx-auto space-y-2">
             <div className="flex flex-col md:flex-row gap-2">
               <div className="relative flex-1">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Cari nomor, nama kriteria, klausul (misal 5.3.2), ukuran, atau norma..."
+                  placeholder="Cari nomor, kriteria, klausul (5.3.2), atau norma..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-8 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
@@ -410,7 +439,7 @@ export default function App() {
               </div>
 
               {(activeMenu === '2021' || activeMenu === '2025') && (
-                <div className="flex gap-1 overflow-x-auto">
+                <div className="flex gap-1 overflow-x-auto pb-0.5">
                   <button
                     onClick={() => setSubTab('tabel')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
@@ -452,7 +481,7 @@ export default function App() {
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
-                      {kat}
+                      {kat === 'Semua' ? 'Semua' : kat.replace('Persyaratan ', '')}
                     </button>
                   ))}
 
@@ -466,7 +495,7 @@ export default function App() {
                       }`}
                     >
                       <Award className="w-3 h-3" />
-                      Khusus Syarat Mutu 3
+                      Mutu 3
                     </button>
                   )}
                 </div>
@@ -508,28 +537,28 @@ export default function App() {
         </div>
 
         {/* ISI UTAMA */}
-        <main className="flex-1 px-4 sm:px-6 py-4 max-w-full w-full mx-auto space-y-4">
-          {/* PANEL REKAPITULASI UTAMA DAN PENUNJANG PER PERSYARATAN */}
+        <main className="flex-1 px-3.5 sm:px-6 py-4 max-w-full w-full mx-auto space-y-4">
+          {/* PANEL REKAPITULASI UTAMA DAN PENUNJANG */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'tabel' && (
             <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-xs space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <PieChart className="w-4 h-4 text-teal-700" />
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <div className="flex items-center gap-1.5">
+                  <PieChart className="w-4 h-4 text-teal-700 shrink-0" />
                   <h3 className="text-xs font-extrabold text-slate-900">
-                    Rekapitulasi Komposisi Utama dan Penunjang ({activeMenu === '2021' ? 'SNI 8152:2021' : 'SNI 8152:2025'} — {tipeLabels[selectedTipe]}
-                    {activeMenu === '2025' && onlyMutu3 ? ' • Filter Mutu 3' : ''})
+                    Komposisi Utama dan Penunjang ({activeMenu === '2021' ? 'SNI 8152:2021' : 'SNI 8152:2025'} — {tipeLabels[selectedTipe]}
+                    {activeMenu === '2025' && onlyMutu3 ? ' • Mutu 3' : ''})
                   </h3>
                 </div>
-                <span className="text-[11px] text-slate-500">
-                  *Tidak termasuk No. 1 (Klasifikasi jumlah pedagang)
+                <span className="text-[10px] text-slate-500">
+                  *Di luar No. 1 (Klasifikasi pedagang)
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-                <div className="p-3 rounded-xl bg-[#0F2942] text-white space-y-1">
-                  <div className="text-[10px] font-semibold text-sky-200">Total Kriteria Penilaian Mutu</div>
-                  <div className="text-xl font-extrabold">{summaryStats.grandTotal} <span className="text-[11px] font-normal text-slate-300">kriteria</span></div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] pt-0.5">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-[#0F2942] text-white space-y-1">
+                  <div className="text-[10px] font-semibold text-sky-200">Total Kriteria Mutu</div>
+                  <div className="text-lg sm:text-xl font-extrabold">{summaryStats.grandTotal} <span className="text-[10px] font-normal text-slate-300">kriteria</span></div>
+                  <div className="flex flex-wrap items-center gap-1 text-[10px]">
                     <span className="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 font-bold">
                       Utama: {summaryStats.totalUtama}
                     </span>
@@ -542,12 +571,12 @@ export default function App() {
                 {['Persyaratan Umum', 'Persyaratan Teknis', 'Persyaratan Pengelolaan'].map((cat) => {
                   const dataCat = summaryStats.byCat[cat] || { utama: 0, penunjang: 0, total: 0 };
                   return (
-                    <div key={cat} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">
-                      <div className="text-[10px] font-bold text-slate-600">{cat}</div>
-                      <div className="text-lg font-extrabold text-slate-900">
-                        {dataCat.total} <span className="text-[11px] font-normal text-slate-500">kriteria</span>
+                    <div key={cat} className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">
+                      <div className="text-[10px] font-bold text-slate-600 truncate">{cat}</div>
+                      <div className="text-base sm:text-lg font-extrabold text-slate-900">
+                        {dataCat.total} <span className="text-[10px] font-normal text-slate-500">kriteria</span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] pt-0.5">
+                      <div className="flex flex-wrap items-center gap-1 text-[10px]">
                         <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">
                           Utama: {dataCat.utama}
                         </span>
@@ -568,22 +597,92 @@ export default function App() {
             </div>
           )}
 
-          {/* 1. TABEL SNI 2021 / 2025 */}
+          {/* 1. DATA SNI 2021 / 2025 */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'tabel' && (
-            <div className="space-y-2">
-              <div className="flex flex-wrap justify-between text-xs text-slate-500">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap justify-between gap-1 text-xs text-slate-500">
                 <span>
                   Menampilkan <strong>{filteredKriteria.length}</strong> kriteria (
                   {activeMenu === '2021' ? 'SNI 8152:2021' : 'SNI 8152:2025'})
                 </span>
                 {activeMenu === '2021' && (
-                  <span className="text-amber-700 font-medium">
-                    Keterangan: Tanda (*) menandakan persyaratan untuk pasar existing.
+                  <span className="text-amber-700 font-medium text-[11px]">
+                    *Tanda (*) = pasar existing
                   </span>
                 )}
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+              {/* TAMPILAN MOBILE (KARTU VERTIKAL RAPI TANPA GESER KANAN-KIRI) */}
+              <div className="md:hidden space-y-2.5">
+                {filteredKriteria.map((item) => {
+                  const d = activeMenu === '2021' ? item.v2021 : item.v2025;
+                  const isMutu3 = activeMenu === '2025' && MUTU_3_NOS.has(item.no);
+                  return (
+                    <div key={item.no} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                            #{item.no}
+                          </span>
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
+                            {item.kategori.replace('Persyaratan ', '')}
+                          </span>
+                          {isMutu3 && (
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              Mutu 3
+                            </span>
+                          )}
+                        </div>
+                        <span className={`text-[10px] px-2 py-0.5 rounded border shrink-0 ${getTingkatBadge(d.tingkat)}`}>
+                          {d.tingkat}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
+                        {d.klausul && (
+                          <button
+                            onClick={() => openClauseModal(activeMenu, d.klausul)}
+                            className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-300 active:bg-teal-600 active:text-white"
+                          >
+                            <BookOpen className="w-3 h-3" />
+                            Baca Klausul {d.klausul}
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-1.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 text-[11px]">
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Tipe I (&gt;750)</span>
+                          <span className="font-semibold text-slate-800">{d.t1}</span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Tipe II (501–750)</span>
+                          <span className="font-semibold text-slate-800">{d.t2}</span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Tipe III (250–500)</span>
+                          <span className="font-semibold text-slate-800">{d.t3}</span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Tipe IV (&lt;250)</span>
+                          <span className="font-semibold text-slate-800">{d.t4}</span>
+                        </div>
+                      </div>
+
+                      {d.norma && (
+                        <div className="text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2">
+                          <span className="font-bold text-slate-700">Norma: </span>
+                          {d.norma}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* TAMPILAN DESKTOP & LAPTOP (TABEL LENGKAP) */}
+              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
                     <thead>
@@ -654,7 +753,7 @@ export default function App() {
 
           {/* SUB-TAB SOP */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'sop' && (
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-slate-900">
                   {activeMenu === '2021'
@@ -671,7 +770,7 @@ export default function App() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {(activeMenu === '2021' ? masterData.sop_2021 : masterData.sop_2025).map((sop, i) => (
-                  <div key={i} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-2.5">
+                  <div key={i} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-2.5">
                     <span className="w-6 h-6 rounded-lg bg-[#0F2942] text-white text-xs font-bold flex items-center justify-center shrink-0">
                       {i + 1}
                     </span>
@@ -684,37 +783,144 @@ export default function App() {
 
           {/* SUB-TAB DEFINISI */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'definisi' && (
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-[#0F2942] text-white">
-                    <th className="p-3 w-24">Klausul</th>
-                    <th className="p-3 w-56">Istilah</th>
-                    <th className="p-3">Definisi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {masterData.definisi.map((def, i) => (
-                    <tr key={i} className="hover:bg-slate-50">
-                      <td className="p-3 font-semibold text-teal-700 align-top">
-                        {activeMenu === '2021' ? def.k2021 : def.k2025}
-                      </td>
-                      <td className="p-3 font-bold text-slate-900 align-top">{def.istilah}</td>
-                      <td className="p-3 text-slate-600 align-top">{def.arti}</td>
+            <div className="space-y-2.5">
+              {/* Mobile Cards Definisi */}
+              <div className="md:hidden space-y-2">
+                {masterData.definisi.map((def, i) => (
+                  <div key={i} className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-slate-900 text-xs">{def.istilah}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 shrink-0">
+                        Klausul {activeMenu === '2021' ? def.k2021 : def.k2025}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{def.arti}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table Definisi */}
+              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-[#0F2942] text-white">
+                      <th className="p-3 w-24">Klausul</th>
+                      <th className="p-3 w-56">Istilah</th>
+                      <th className="p-3">Definisi</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {masterData.definisi.map((def, i) => (
+                      <tr key={i} className="hover:bg-slate-50">
+                        <td className="p-3 font-semibold text-teal-700 align-top">
+                          {activeMenu === '2021' ? def.k2021 : def.k2025}
+                        </td>
+                        <td className="p-3 font-bold text-slate-900 align-top">{def.istilah}</td>
+                        <td className="p-3 text-slate-600 align-top">{def.arti}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 
-          {/* 2. TABEL PERBANDINGAN 2021 VS 2025 */}
+          {/* 2. PERBANDINGAN 2021 VS 2025 */}
           {activeMenu === 'compare' && (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="text-xs text-slate-500">
                 Menampilkan <strong>{filteredKriteria.length}</strong> dari <strong>{masterData.kriteria.length}</strong> kriteria perbandingan SNI 8152:2021 dan SNI 8152:2025
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+
+              {/* TAMPILAN MOBILE PERBANDINGAN (KARTU ATAS-BAWAH 2021 VS 2025) */}
+              <div className="md:hidden space-y-3">
+                {filteredKriteria.map((item) => (
+                  <div key={item.no} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                        #{item.no}
+                      </span>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
+                        {item.kategori.replace('Persyaratan ', '')}
+                      </span>
+                    </div>
+                    <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
+
+                    {/* Blok 2021 */}
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between">
+                        <span className="font-extrabold text-slate-700">SNI 8152:2021</span>
+                        {item.v2021.berlaku && (
+                          <div className="flex items-center gap-1">
+                            {item.v2021.klausul && (
+                              <button
+                                onClick={() => openClauseModal('2021', item.v2021.klausul)}
+                                className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800"
+                              >
+                                Klausul {item.v2021.klausul}
+                              </button>
+                            )}
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2021.tingkat)}`}>
+                              {item.v2021.tingkat}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      {item.v2021.berlaku ? (
+                        <>
+                          <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-700">
+                            <div><strong>I:</strong> {item.v2021.t1}</div>
+                            <div><strong>II:</strong> {item.v2021.t2}</div>
+                            <div><strong>III:</strong> {item.v2021.t3}</div>
+                            <div><strong>IV:</strong> {item.v2021.t4}</div>
+                          </div>
+                          <p className="text-slate-600 leading-relaxed">{item.v2021.norma}</p>
+                        </>
+                      ) : (
+                        <p className="italic text-slate-500">{item.v2021.catatan}</p>
+                      )}
+                    </div>
+
+                    {/* Blok 2025 */}
+                    <div className="p-2.5 rounded-lg bg-teal-50/50 border border-teal-200 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between">
+                        <span className="font-extrabold text-teal-900">SNI 8152:2025</span>
+                        {item.v2025.berlaku && (
+                          <div className="flex items-center gap-1">
+                            {item.v2025.klausul && (
+                              <button
+                                onClick={() => openClauseModal('2025', item.v2025.klausul)}
+                                className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-900"
+                              >
+                                Klausul {item.v2025.klausul}
+                              </button>
+                            )}
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
+                              {item.v2025.tingkat}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      {item.v2025.berlaku ? (
+                        <>
+                          <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-800">
+                            <div><strong>I:</strong> {item.v2025.t1}</div>
+                            <div><strong>II:</strong> {item.v2025.t2}</div>
+                            <div><strong>III:</strong> {item.v2025.t3}</div>
+                            <div><strong>IV:</strong> {item.v2025.t4}</div>
+                          </div>
+                          <p className="text-slate-700 leading-relaxed">{item.v2025.norma}</p>
+                        </>
+                      ) : (
+                        <p className="italic text-rose-700">{item.v2025.catatan}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN */}
+              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
                     <thead>
@@ -818,7 +1024,7 @@ export default function App() {
         </main>
 
         <footer className="px-4 sm:px-6 py-4 text-center text-xs text-slate-400 border-t border-slate-200/70">
-          Created by Donnyadityawarman @2026
+          Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI
         </footer>
       </div>
 
@@ -832,13 +1038,13 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto"
           >
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
                 <div>
                   <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-teal-100 text-teal-900 mb-1.5">
                     Rujukan SNI 8152:{activeClause.versi} • Klausul {activeClause.kode}
                   </span>
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
                     {clauseDetail ? clauseDetail.judul : `Klausul ${activeClause.kode}`}
                   </h3>
                 </div>
