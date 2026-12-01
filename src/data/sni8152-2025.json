@@ -1,0 +1,203 @@
+{
+  "versi": "2025",
+  "nomor": "SNI 8152:2025",
+  "judul": "Pasar Rakyat",
+  "status": "Standar Terbaru (Kep. Kepala BSN No. 628/KEP/BSN/11/2025, 19 November 2025)",
+  "ringkasan": "Pedoman standar nasional terkini dalam membangun, mengelola, dan memberdayakan komunitas pasar rakyat agar aman, bersih, nyaman, dan berdaya saing.",
+  "klasifikasi_info": "Pasar rakyat dikelompokkan berdasarkan jumlah pedagang terdaftar: Tipe I (> 750 pedagang), Tipe II (501–750 pedagang), Tipe III (250–500 pedagang), dan Tipe IV (< 250 pedagang).",
+  "materi": [
+    {
+      "id": "umum-1",
+      "klausul": "5.1.1",
+      "kategori": "Persyaratan Umum",
+      "judul": "Dokumen Legalitas Pasar",
+      "intisari": "Pasar rakyat wajib memiliki bukti legalitas operasional yang sah, minimal berupa Surat Keputusan (SK) Kepala Daerah tentang penetapan pengelolaan pasar rakyat.",
+      "rincian": [
+        "Diterbitkan oleh instansi atau lembaga yang berwenang.",
+        "Berlaku untuk seluruh tipe pasar rakyat (Tipe I sampai Tipe IV)."
+      ]
+    },
+    {
+      "id": "umum-2",
+      "klausul": "5.1.2",
+      "kategori": "Persyaratan Umum",
+      "judul": "Lokasi Pasar Rakyat",
+      "intisari": "Lokasi pasar harus memiliki batas wilayah yang jelas, mudah diakses transportasi umum, aman dari bencana alam, dan jauh dari sumber pencemaran/bahaya.",
+      "rincian": [
+        "Mempunyai batas wilayah yang jelas antara area pasar dan lingkungan sekitar.",
+        "Akses jalan mudah dilalui kendaraan dan didukung transportasi umum untuk kelancaran distribusi & bongkar muat.",
+        "Tidak berada di daerah rawan bencana alam (tanah longsor, banjir, gelombang pasang).",
+        "Jauh dari pabrik/gudang bahan kimia berbahaya atau Tempat Pemrosesan Akhir (TPA) sampah/limbah kimia."
+      ]
+    },
+    {
+      "id": "umum-3",
+      "klausul": "5.1.3",
+      "kategori": "Persyaratan Umum",
+      "judul": "Kebersihan, Kesehatan, dan Kenyamanan",
+      "intisari": "Lingkungan pasar harus bebas dari vektor penyakit, genangan, bau, dan kumuh, serta menjamin higiene pangan agar tidak bersentuhan langsung dengan lantai.",
+      "rincian": [
+        "Tidak terdapat tempat berkembang biak vektor dan binatang pembawa penyakit (tikus, lalat, kecoa, dll.).",
+        "Tidak ada genangan air, tidak berbau, tidak berdebu, dan tidak kumuh.",
+        "Makanan siap saji dijual dalam wadah tertutup; bahan pangan dijual di atas meja minimal tinggi 60 cm (tidak menyentuh lantai).",
+        "Tersedia tempat penyimpanan bahan pangan bersuhu rendah (kulkas/freezer) sesuai jenis komoditas.",
+        "Tersedia tempat cuci tangan dengan sabun dan air mengalir minimal di zona bahan pangan basah dan siap saji.",
+        "Tersedia tempat pencucian bahan pangan & peralatan, area sanitasi, serta penataan sirkulasi pengunjung yang leluasa."
+      ]
+    },
+    {
+      "id": "teknis-1",
+      "klausul": "5.2.1",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Ruang Dagang (Toko, Kios, Los & Temporer)",
+      "intisari": "Penataan ruang dagang wajib berada di area yang ditentukan tanpa mengganggu akses keluar-masuk, dengan luas minimal 4 m² untuk toko/kios dan 2 m² untuk los.",
+      "rincian": [
+        "Luas minimal toko/kios adalah 4 m², sedangkan luas minimal los adalah 2 m².",
+        "Ruang dagang tidak boleh mengganggu akses masuk dan keluar pasar rakyat.",
+        "Ruang dagang temporer (jongko, konter, pelataran, tenda, dasaran) tidak boleh menutupi pandangan toko, kios, atau los."
+      ]
+    },
+    {
+      "id": "teknis-2",
+      "klausul": "5.2.2",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Aksesibilitas, Zonasi, Parkir & Koridor",
+      "intisari": "Area pasar harus ramah difabel/lansia, memiliki pemisahan zonasi komoditas yang jelas agar tidak terjadi kontaminasi silang, serta area parkir dan bongkar muat tertata.",
+      "rincian": [
+        "Zonasi wajib dipisah berdasarkan komoditas: pangan basah, pangan kering, siap saji, nonpangan, serta unggas hidup dan pangan nonhalal (jika ada), lengkap dengan papan nama zonasi.",
+        "Seluruh fasilitas dapat diakses semua orang termasuk penyandang disabilitas dan lansia (tersedia akses kursi roda).",
+        "Lebar koridor/lorong minimal 1,5 m (Tipe I & II) dan minimal 1 m (Tipe III & IV).",
+        "Area parkir terpisah jelas dari ruang dagang, dipisah menurut jenis kendaraan, bertanda masuk/keluar, dan memiliki tempat sampah tertutup.",
+        "Tersedia area bongkar muat barang berpenandaan yang tidak menimbulkan kemacetan."
+      ]
+    },
+    {
+      "id": "teknis-3",
+      "klausul": "5.2.3",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Fasilitas Ukur, Takar, Timbang Ulang & Sidang Tera",
+      "intisari": "Pasar wajib menyediakan timbangan/alat ukur ulang bertanda tera sah yang bisa dipakai konsumen secara mandiri, serta area datar terlindung hujan untuk sidang tera ulang.",
+      "rincian": [
+        "Jumlah alat ukur/takar/timbang ulang mandiri: minimal 2 unit (Tipe I & II) dan minimal 1 unit (Tipe III & IV).",
+        "Tersedia area berlantai datar dan terlindung dari hujan untuk penyelenggaraan sidang tera ulang minimal 1 kali dalam setahun."
+      ]
+    },
+    {
+      "id": "teknis-4",
+      "klausul": "5.2.4",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Fasilitas Umum Pasar Rakyat",
+      "intisari": "Pasar rakyat dilengkapi fasilitas layanan publik meliputi kantor pengelola, toilet terpisah, ruang ASI, CCTV, tempat ibadah, area uji mutu pangan, P3K, pos keamanan, area merokok, dan penghijauan.",
+      "rincian": [
+        "Kantor pengelola: ruangan tetap, mudah dicapai, berpenandaan, dan menyimpan dokumen SOP.",
+        "Toilet/kamar mandi terpisah L/P (jamban leher angsa, sabun & air mengalir, septic tank). Jumlah minimal: 4 L & 4 P (Tipe I), 3 L & 3 P (Tipe II), 2 L & 2 P (Tipe III), 1 L & 1 P (Tipe IV). Toilet disabilitas wajib untuk Tipe I & II.",
+        "Ruang ASI: ruangan tertutup/disekat dengan pintu dapat dikunci, berpenandaan, dan memiliki akses air.",
+        "Kamera pengawas (CCTV): memantau area pasar, dilarang dipasang di area pribadi (toilet dan ruang ASI).",
+        "Area pemantauan mutu/keamanan komoditas: dilengkapi meja, kursi, air, serta alat uji cepat keamanan pangan (rapid test).",
+        "Tersedia pula area peribadatan, area serbaguna, fasilitas P3K, pos keamanan, area khusus merokok, dan area penghijauan."
+      ]
+    },
+    {
+      "id": "teknis-5",
+      "klausul": "5.2.5 - 5.2.8",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Keselamatan Bangunan, Pencahayaan, Udara & Drainase",
+      "intisari": "Bangunan pasar harus memiliki jalur evakuasi, titik kumpul, APAP, pencahayaan dan sirkulasi udara yang baik, serta saluran drainase lancar tanpa bangunan di atasnya.",
+      "rincian": [
+        "Tersedia prosedur darurat bencana, jalur evakuasi, titik kumpul (assembly point) berpenandaan, serta Alat Pemadam Api Portabel (APAP). Hidran air wajib untuk Tipe I & II.",
+        "Tersedia prasarana pencahayaan dan sirkulasi udara (penghawaan) yang baik sesuai fungsi ruangan.",
+        "Saluran drainase memiliki kemiringan yang mencegah genangan, mudah dibersihkan, dan tidak boleh ada bangunan los/kios di atasnya."
+      ]
+    },
+    {
+      "id": "teknis-6",
+      "klausul": "5.2.9 - 5.2.11",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Air Bersih, Limbah Cair & Pengelolaan Sampah",
+      "intisari": "Ketersediaan air bersih berkesinambungan, pengolahan limbah cair (grey water & black water), serta pemilahan sampah 3 jenis (organik, anorganik, B3) dengan pengangkutan maksimal 1x24 jam.",
+      "rincian": [
+        "Air bersih tidak berbau dan tidak berwarna, tersedia instalasi air di zona pangan basah, diuji berkala setiap 6 bulan (Tipe I & II) atau setiap 1 tahun (Tipe III & IV).",
+        "Limbah cair (grey water) dari los daging/ikan/pencucian diolah terlebih dahulu sebelum ke saluran umum; limbah toilet (black water) dialirkan ke septic tank.",
+        "Tempat sampah terpilah (kedap air, tertutup) tersedia minimal di area parkir, koridor, kantor pengelola, dan toilet.",
+        "TPS sampah harus tertutup, berlandasan permanen, terpisah dari ruang dagang & jalur pengunjung, memilah sampah organik, anorganik, dan B3, serta diangkut minimal 1x24 jam ke TPA."
+      ]
+    },
+    {
+      "id": "teknis-7",
+      "klausul": "5.2.12 - 5.2.13",
+      "kategori": "Persyaratan Teknis",
+      "judul": "Sarana TIK & Digitalisasi Pasar Rakyat",
+      "intisari": "Pasar menyediakan sarana informasi minimal pengeras suara serta menerapkan digitalisasi pengelolaan (seperti e-retribusi) dan/atau digitalisasi transaksi pembayaran.",
+      "rincian": [
+        "Sarana TIK minimal berupa pengeras suara untuk penyebaran informasi pasar.",
+        "Digitalisasi pengelolaan meliputi penerapan e-retribusi dan sistem pengelolaan lainnya.",
+        "Digitalisasi proses transaksi dilakukan menggunakan aplikasi pembayaran digital yang mudah digunakan."
+      ]
+    },
+    {
+      "id": "kelola-1",
+      "klausul": "5.3.1 & 5.3.3",
+      "kategori": "Persyaratan Pengelolaan",
+      "judul": "Tugas Pokok & Struktur Organisasi Pengelola",
+      "intisari": "Pengelola pasar bertugas menjamin operasional SDM, sarpras, pemantauan mutu komoditas, dan keberlanjutan pasar dengan struktur organisasi yang mencakup Kepala Pasar dan 4 fungsi utama.",
+      "rincian": [
+        "1. Kepala Pasar Rakyat.",
+        "2. Fungsi Administrasi dan Keuangan.",
+        "3. Fungsi Ketertiban dan Keamanan.",
+        "4. Fungsi Pemeliharaan, Kebersihan, dan Sanitasi.",
+        "5. Fungsi Pelayanan Pelanggan, Promosi, dan Pengembangan Komunitas Pasar Rakyat."
+      ]
+    },
+    {
+      "id": "kelola-2",
+      "klausul": "5.3.2",
+      "kategori": "Persyaratan Pengelolaan",
+      "judul": "13 Prosedur Kerja (SOP) Wajib Pengelola",
+      "intisari": "Pengelola wajib mendokumentasikan 13 SOP operasional secara lengkap dan mudah diakses untuk seluruh tipe pasar rakyat.",
+      "rincian": [
+        "1. SOP Pemanfaatan Ruang Dagang",
+        "2. SOP Retribusi",
+        "3. SOP Ketertiban dan Keamanan",
+        "4. SOP Pelayanan Informasi dan Pengaduan",
+        "5. SOP Promosi Pasar Rakyat",
+        "6. SOP Peningkatan Kompetensi Komunitas Pasar Rakyat",
+        "7. SOP Ketersediaan Air dan Pengelolaan Limbah Cair",
+        "8. SOP Kebersihan Pasar, Pengelolaan Sampah, dan Pemeliharaan Sarana dan Prasarana Lainnya",
+        "9. SOP Antisipasi Bencana",
+        "10. SOP Koordinasi dalam Pengendalian Syarat Kesehatan, Keamanan Pangan, dan Mutu Komoditas Pasar Rakyat",
+        "11. SOP Koordinasi dalam Pengukuran Ulang Komoditas dan Sidang Tera Ulang",
+        "12. SOP Pengendalian Dokumen dan Arsip",
+        "13. SOP Monitoring dan Evaluasi"
+      ]
+    },
+    {
+      "id": "kelola-3",
+      "klausul": "5.3.4",
+      "kategori": "Persyaratan Pengelolaan",
+      "judul": "Pemberdayaan Pedagang & Informasi Publik",
+      "intisari": "Pengelola wajib menyediakan informasi identitas pedagang, kisaran harga, dan zonasi, serta menjalankan program pemberdayaan dan promosi pasar.",
+      "rincian": [
+        "Menyediakan papan/media informasi identitas pedagang, informasi kisaran harga komoditas, dan informasi zonasi pasar.",
+        "Mengupayakan sumber alternatif permodalan serta kelancaran pasokan barang untuk stabilitas harga.",
+        "Meningkatkan kompetensi, kapasitas pelayanan, serta perilaku hidup bersih dan sehat (PHBS) pedagang.",
+        "Memprioritaskan kesempatan memperoleh ruang dagang bagi pedagang existing apabila dilakukan revitalisasi atau relokasi.",
+        "Menyelenggarakan program promosi pasar rakyat dan memperkuat relasi gotong royong."
+      ]
+    }
+  ],
+  "definisi": [
+    { "klausul": "3.1", "istilah": "Pasar rakyat", "arti": "Tempat usaha dengan lokasi tetap yang berupa sejumlah toko, kios, los, dan/atau ruang dagang temporer dengan pengelolaan tertentu yang menjadi tempat jual beli dengan proses tawar-menawar." },
+    { "klausul": "3.5", "istilah": "Fasilitas ukur, takar, atau timbang ulang", "arti": "Alat ukur, alat takar, atau alat timbang yang telah memenuhi persyaratan untuk kegiatan ukur, takar, atau timbang ulang." },
+    { "klausul": "3.6", "istilah": "Sidang tera ulang", "arti": "Pelaksanaan kegiatan tera ulang terhadap alat ukur, alat takar, alat timbang, dan alat perlengkapan yang dikumpulkan di suatu tempat tertentu atau kegiatan layanan tera ulang keliling oleh instansi berwenang." },
+    { "klausul": "3.7", "istilah": "Toko", "arti": "Ruang dagang yang mempunyai dinding pemisah dan berlokasi menghadap jalan, baik jalan umum maupun jalan di lingkungan pasar rakyat termasuk rumah toko (ruko)." },
+    { "klausul": "3.8", "istilah": "Kios", "arti": "Ruang dagang yang mempunyai dinding pemisah dan berlokasi di dalam pasar rakyat." },
+    { "klausul": "3.9", "istilah": "Los", "arti": "Ruang dagang yang bersifat tetap dan terbuka, dapat dilengkapi dengan meja." },
+    { "klausul": "3.10", "istilah": "Ruang dagang temporer", "arti": "Ruang dagang selain toko, kios, dan los, yang berupa jongko, konter, pelataran, tenda, hamparan, atau dasaran." },
+    { "klausul": "3.12", "istilah": "Zonasi", "arti": "Pembagian area ruang dagang di pasar rakyat sesuai dengan jenis komoditas yang diperdagangkan." },
+    { "klausul": "3.18", "istilah": "Ruang ASI", "arti": "Ruangan yang dilengkapi dengan sarana untuk menyusui bayi dan memerah ASI." },
+    { "klausul": "3.21", "istilah": "Area pemantauan mutu dan/atau keamanan komoditas", "arti": "Area yang digunakan oleh petugas kompeten untuk melakukan pemantauan mutu dan/atau keamanan komoditas pasar rakyat." },
+    { "klausul": "3.28", "istilah": "Sampah mengandung B3", "arti": "Sampah yang mengandung zat/komponen berbahaya dan beracun seperti lampu bekas, baterai bekas, kabel bekas, bekas kemasan pembersih lantai/keramik, dan produk kedaluwarsa." },
+    { "klausul": "3.29", "istilah": "Digitalisasi pasar rakyat", "arti": "Pemanfaatan teknologi informasi dan komunikasi dalam pengelolaan dan/atau proses transaksi di pasar rakyat." },
+    { "klausul": "3.33", "istilah": "Komunitas pasar rakyat", "arti": "Kelompok yang melakukan kegiatan di dalam pasar rakyat dalam rangka pemberdayaan pasar rakyat, antara lain pengelola, pedagang, pengunjung, paguyuban pasar rakyat, dan sebagainya." }
+  ]
+}

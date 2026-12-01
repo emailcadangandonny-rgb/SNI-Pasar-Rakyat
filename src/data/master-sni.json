@@ -1,0 +1,1002 @@
+{
+  "pasal_sni": {
+    "2021": {
+      "4.1.1": {
+        "judul": "Dokumen legalitas (SNI 8152:2021)",
+        "isi": [
+          "Setiap pasar harus memiliki bukti dokumen legalitas terkait operasional pasar dari instansi atau lembaga yang berwenang."
+        ]
+      },
+      "4.1.2": {
+        "judul": "Lokasi Pasar (SNI 8152:2021)",
+        "isi": [
+          "a) Mempunyai batas wilayah yang jelas, antara pasar dan lingkungannya.",
+          "b) Jalan menuju pasar mudah diakses dan didukung dengan transportasi umum sehingga menjamin kelancaran kegiatan bongkar muat dan distribusi.",
+          "c) Tidak terletak di daerah rawan bencana alam yang terdiri dari rawan tanah longsor, banjir dan gelombang pasang.",
+          "d) Jauh dari fasilitas yang berpotensi membahayakan, seperti pabrik atau gudang bahan kimia berbahaya, atau tempat pemrosesan akhir sampah atau limbah kimia."
+        ]
+      },
+      "4.1.3": {
+        "judul": "Kebersihan dan kesehatan (SNI 8152:2021)",
+        "isi": [
+          "a) Bebas dari vektor dan binatang pembawa penyakit dan tempat perindukannya.",
+          "b) Tidak ada genangan, tidak berbau, tidak berdebu, dan tidak kumuh.",
+          "c) Penjualan makanan siap saji dalam wadah yang tertutup.",
+          "d) Tersedia tempat penyimpanan bahan pangan yang membutuhkan suhu beku (maksimum -18°C).",
+          "e) Peralatan yang kontak langsung dengan bahan pangan memenuhi aspek higiene dan sanitasi.",
+          "f) Tersedia tempat untuk pencucian bahan pangan dan peralatan.",
+          "g) Tersedia tempat cuci tangan dilengkapi dengan sabun dan air mengalir atau hand sanitizer di pintu masuk tempat penjualan bahan pangan basah, dan area lain di dalam pasar.",
+          "h) Tersedia ruang sanitasi."
+        ]
+      },
+      "4.1.4": {
+        "judul": "Keamanan dan kenyamanan (SNI 8152:2021)",
+        "isi": [
+          "a) Penataan sirkulasi yang memudahkan pengunjung dapat bergerak dengan leluasa.",
+          "b) Bahan bangunan hendaknya berupa bahan yang mudah dalam perawatan."
+        ]
+      },
+      "4.2.1": {
+        "judul": "Ruang dagang (SNI 8152:2021)",
+        "isi": [
+          "a) Toko dan kios dibuat tidak menutupi aliran sirkulasi udara.",
+          "b) Los harus dibuat modular.",
+          "c) Jongko/konter/pelataran/tenda berada pada area yang sudah ditentukan yang tidak mengganggu akses keluar masuk pasar dan tidak menutupi pandangan toko, kios atau los."
+        ]
+      },
+      "4.2.2.1": {
+        "judul": "Aksesibilitas (SNI 8152:2021)",
+        "isi": [
+          "a) Seluruh fasilitas harus bisa diakses dan dimanfaatkan oleh semua orang, termasuk penyandang disabilitas dan lansia.",
+          "b) Akses kendaraan bongkar muat barang harus berada di lokasi yang tidak menimbulkan kemacetan.",
+          "c) Pintu masuk dan sirkulasi harus disediakan untuk menjamin ketercapaian semua fasilitas di dalam pasar, termasuk untuk menanggulangi bahaya kebakaran dan bencana."
+        ]
+      },
+      "4.2.2.2": {
+        "judul": "Zonasi (SNI 8152:2021)",
+        "isi": [
+          "a) Terpisah sesuai dengan jenis komoditas yaitu bahan pangan basah, bahan pangan kering, siap saji, dan non pangan.",
+          "b) Memiliki jalur yang mudah diakses untuk seluruh konsumen dan tidak menimbulkan penumpukan orang pada satu lokasi tertentu.",
+          "c) Tersedia papan nama yang menunjukkan keterangan zonasi."
+        ]
+      },
+      "4.2.2.3": {
+        "judul": "Area parkir (SNI 8152:2021)",
+        "isi": [
+          "a) Tersedia pemisah yang jelas antara area parkir dengan wilayah ruang dagang.",
+          "b) Terpisah berdasarkan jenis kendaraan.",
+          "c) Memiliki tanda masuk dan keluar kendaraan yang jelas.",
+          "d) Tersedia tempat sampah yang tertutup."
+        ]
+      },
+      "4.2.2.4": {
+        "judul": "Area bongkar muat (SNI 8152:2021)",
+        "isi": [
+          "Tersedia area bongkar muat yang terpisah dari area parkir pengunjung dan akses keluar masuk pasar."
+        ]
+      },
+      "4.2.2.5": {
+        "judul": "Koridor atau gangway (SNI 8152:2021)",
+        "isi": [
+          "Koridor atau gangway harus dapat memberikan kemudahan untuk sirkulasi pedagang dan pembeli, termasuk penyandang disabilitas, dalam melakukan kegiatan transaksi dan keluar masuk barang dari area bongkar muat ke ruang dagang."
+        ]
+      },
+      "4.2.3": {
+        "judul": "Pos ukur ulang dan sidang tera (SNI 8152:2021)",
+        "isi": [
+          "a) Tersedia alat ukur, takar, dan timbang yang sudah ditera atau tera ulang dan masih berlaku, serta ada penandaan untuk digunakan konsumen dan atau pedagang secara mandiri.",
+          "b) Tersedia ruangan permanen atau menggunakan fasilitas lainnya yang memiliki lantai datar dan terlindung dari hujan untuk menyelenggarakan kegiatan sidang tera atau tera ulang."
+        ]
+      },
+      "4.2.4.1": {
+        "judul": "Kantor pengelola (SNI 8152:2021)",
+        "isi": [
+          "a) Merupakan ruangan tetap yang dapat berada di area pasar atau di luar area pasar.",
+          "b) Lokasi kantor pengelola harus mudah dicapai oleh pengunjung maupun pedagang.",
+          "c) Tersedia Standard Operating Procedures (SOP) yang terdokumentasi dengan baik dan mudah diakses oleh pihak yang berwenang.",
+          "d) Tersedia tempat cuci tangan dilengkapi dengan sabun dan air yang mengalir atau hand sanitizer."
+        ]
+      },
+      "4.2.4.2": {
+        "judul": "Toilet dan kamar mandi (SNI 8152:2021)",
+        "isi": [
+          "a) Terpisah antara toilet dan kamar mandi laki-laki dan perempuan yang dilengkapi tanda atau simbol yang jelas.",
+          "b) Tersedia toilet untuk penyandang disabilitas.",
+          "c) Tidak menghadap langsung dengan tempat penjualan pangan siap saji.",
+          "d) Tersedia jamban leher angsa dilengkapi dengan tempat penampungan air.",
+          "e) Tersedia sarana ventilasi dan pencahayaan yang berfungsi dengan baik.",
+          "f) Tersedia penampungan air yang bersih dan bebas jentik.",
+          "g) Tersedia tempat cuci tangan yang dilengkapi dengan sabun dan air mengalir.",
+          "h) Limbah toilet dan kamar mandi dibuang ke septic tank atau lubang peresapan yang tidak mencemari air tanah.",
+          "i) Lantai tidak licin, kedap air, tidak berbau, tidak ada genangan dan mudah dibersihkan.",
+          "j) Tersedia tempat sampah yang kedap air, tertutup dan mudah diangkat."
+        ]
+      },
+      "4.2.4.3": {
+        "judul": "Ruang ASI (SNI 8152:2021)",
+        "isi": [
+          "a) Merupakan ruangan tersendiri yang nyaman dan tertutup, atau bagian dari pos pelayanan kesehatan yang disekat dengan pintu yang dapat dikunci.",
+          "b) Tersedia fasilitas untuk menyimpan ASI.",
+          "c) Tersedia wastafel yang dilengkapi dengan sabun dan air mengalir."
+        ]
+      },
+      "4.2.4.4": {
+        "judul": "Closed Circuit Television / CCTV (SNI 8152:2021)",
+        "isi": [
+          "a) Ditempatkan di lokasi yang dapat memantau seluruh kegiatan pasar.",
+          "b) Pemantauan CCTV hanya dapat memantau seluruh kegiatan pasar.",
+          "c) Tidak ditempatkan pada wilayah yang bersifat pribadi misalnya toilet atau kamar mandi dan ruang ASI."
+        ]
+      },
+      "4.2.4.5": {
+        "judul": "Ruang peribadatan (SNI 8152:2021)",
+        "isi": [
+          "Tersedia ruang untuk melakukan ibadah yang memadai dan mudah dijangkau pada area pasar."
+        ]
+      },
+      "4.2.4.6": {
+        "judul": "Area serbaguna (SNI 8152:2021)",
+        "isi": [
+          "Tersedia area serbaguna yang digunakan untuk kegiatan komunitas pasar."
+        ]
+      },
+      "4.2.4.7": {
+        "judul": "Pos pelayanan kesehatan pasar (SNI 8152:2021)",
+        "isi": [
+          "Tersedia fasilitas pelayanan kesehatan untuk pengguna pasar minimal untuk Pertolongan Pertama Pada Kecelakaan (P3K)."
+        ]
+      },
+      "4.2.4.8": {
+        "judul": "Pos keamanan (SNI 8152:2021)",
+        "isi": [
+          "Tersedia pos keamanan yang memadai pada area pasar."
+        ]
+      },
+      "4.2.4.9": {
+        "judul": "Area merokok (SNI 8152:2021)",
+        "isi": [
+          "Tersedia area untuk merokok yang disertai penandaan."
+        ]
+      },
+      "4.2.4.10": {
+        "judul": "Ruang sanitasi (SNI 8152:2021)",
+        "isi": [
+          "Tersedia ruang untuk melaksanakan pengelolaan serta penyimpanan bahan dan peralatan sanitasi."
+        ]
+      },
+      "4.2.4.11": {
+        "judul": "Area penghijauan (SNI 8152:2021)",
+        "isi": [
+          "Tersedia area penghijauan yang memadai pada area pasar."
+        ]
+      },
+      "4.2.5": {
+        "judul": "Elemen bangunan (SNI 8152:2021)",
+        "isi": [
+          "a) Lantai tidak licin, permukaan datar, mudah dibersihkan, dan area yang selalu terkena air harus mempunyai kemiringan ke arah saluran pembuangan air.",
+          "b) Meja tempat penjualan mempunyai permukaan yang rata, tepi meja berbentuk lengkung, mudah dibersihkan, dan dilengkapi lubang pembuangan air.",
+          "c) Meja tempat penjualan untuk zonasi pangan harus mudah dibersihkan, tinggi minimal 60 cm, aman dari gangguan vektor, terbuat dari bahan tahan karat dan bukan dari kayu."
+        ]
+      },
+      "4.2.6": {
+        "judul": "Keselamatan dalam bangunan (SNI 8152:2021)",
+        "isi": [
+          "a) Memiliki prosedur keselamatan pengguna bangunan dari kondisi darurat dan bencana alam (gempa, gunung meletus, banjir, dan sebagainya).",
+          "b) Tersedia jalur-jalur evakuasi dan titik kumpul (assembly point) yang disertai penandaan.",
+          "c) Tersedia sistem pencegahan dan pengendalian bahaya kebakaran di tempat yang terlihat dan mudah dijangkau."
+        ]
+      },
+      "4.2.7": {
+        "judul": "Pencahayaan (SNI 8152:2021)",
+        "isi": [
+          "Tersedia prasarana untuk pencahayaan yang baik sesuai dengan fungsi ruangan atau area."
+        ]
+      },
+      "4.2.8": {
+        "judul": "Sirkulasi udara (SNI 8152:2021)",
+        "isi": [
+          "Tersedia prasarana untuk ventilasi yang baik sesuai dengan fungsi ruangan atau area."
+        ]
+      },
+      "4.2.9": {
+        "judul": "Drainase (SNI 8152:2021)",
+        "isi": [
+          "a) Ditutup dengan kisi yang terbuat dari bahan yang kuat sehingga saluran mudah dibersihkan.",
+          "b) Memiliki kemiringan sesuai ketentuan yang berlaku sehingga mencegah genangan air.",
+          "c) Tidak ada bangunan los dan kios di atas saluran drainase."
+        ]
+      },
+      "4.2.10": {
+        "judul": "Ketersediaan air bersih (SNI 8152:2021)",
+        "isi": [
+          "a) Tersedia air bersih dengan jumlah yang cukup secara berkesinambungan.",
+          "b) Tersedia instalasi air bersih pada area bahan pangan basah.",
+          "c) Pemeriksaan kualitas air bersih dilakukan melalui pengujian secara berkala."
+        ]
+      },
+      "4.2.11": {
+        "judul": "Pengelolaan air limbah (SNI 8152:2021)",
+        "isi": [
+          "a) Memisahkan pembuangan air limbah yang mengandung bahan beracun dan berbahaya dengan air limbah domestik.",
+          "b) Limbah cair (grey water) dari los daging, ikan, ayam, dapur, atau tempat pencucian diolah terlebih dahulu minimal dengan teknologi tepat guna sebelum dibuang ke saluran umum.",
+          "c) Limbah toilet (black water) dialirkan langsung ke septic tank.",
+          "d) Tersedia saluran pembuangan limbah tertutup yang tidak melewati area penjualan.",
+          "e) Pemeriksaan kondisi limbah cair dilakukan melalui pengujian secara berkala."
+        ]
+      },
+      "4.2.12": {
+        "judul": "Pengelolaan sampah (SNI 8152:2021)",
+        "isi": [
+          "c) Tersedia tempat sampah kedap air, tertutup, mudah dibersihkan, mudah diangkat, dan dipisahkan antara organik, anorganik, dan B3.",
+          "d) Tersedia alat angkut sampah yang kuat, mudah dibersihkan, dan mudah dipindahkan.",
+          "e) Tersedia TPS terpilah (organik, anorganik, B3) yang kedap air, kuat, mudah dibersihkan, serta mudah dijangkau petugas.",
+          "g) Lokasi TPS terpisah dari bangunan pasar dan memiliki akses tersendiri terpisah dari akses pengunjung dan area bongkar muat.",
+          "h) Sampah diangkut minimal 1x24 jam ke Tempat Pemrosesan Akhir (TPA)."
+        ]
+      },
+      "4.2.13": {
+        "judul": "Sarana teknologi informasi dan komunikasi (SNI 8152:2021)",
+        "isi": [
+          "Tersedia sarana teknologi informasi dan komunikasi menunjang ketersediaan dan penyebaran informasi serta pelaksanaan digitalisasi pasar."
+        ]
+      },
+      "4.2.14": {
+        "judul": "Digitalisasi pasar rakyat (SNI 8152:2021)",
+        "isi": [
+          "a) Tersedia kegiatan digitalisasi pengelolaan, meliputi penerapan e-retribusi dan pengelolaan lainnya.",
+          "b) Tersedia kegiatan digitalisasi jual beli, dilakukan dengan aplikasi yang mudah digunakan."
+        ]
+      },
+      "4.3.2": {
+        "judul": "Prosedur kerja pengelola pasar / 14 SOP dalam 4 Lingkup (SNI 8152:2021)",
+        "isi": [
+          "a) Lingkup Manajemen Pengelolaan dan Pengembangan SDM:",
+          "   1. SOP Pemanfaatan dan pemeliharaan ruang dagang serta penarikan retribusi",
+          "   2. SOP Ketertiban dan keamanan pasar",
+          "   3. SOP Pelayanan informasi dan pengaduan",
+          "   4. SOP Digitalisasi dan aktivasi pasar",
+          "   5. SOP Pemberdayaan komunitas pasar",
+          "b) Lingkup Pengelolaan dan Pemeliharaan Sarana dan Prasarana:",
+          "   6. SOP Pengelolaan air bersih dan air limbah",
+          "   7. SOP Kebersihan pasar",
+          "   8. SOP Pengelolaan sampah dan pemeliharaan sarana dan prasarana lainnya",
+          "   9. SOP Antisipasi bencana",
+          "c) Lingkup Pemantauan Mutu dan Keamanan Komoditas Pasar:",
+          "   10. SOP Koordinasi dalam pengendalian syarat kesehatan, keamanan pangan, dan mutu komoditas",
+          "   11. SOP Koordinasi dalam pengukuran ulang komoditas dan sidang tera atau tera ulang",
+          "d) Lingkup Pengelolaan Berkelanjutan:",
+          "   12. SOP Pengendalian dokumen dan rekaman",
+          "   13. SOP Audit internal",
+          "   14. SOP Tinjauan manajemen"
+        ]
+      },
+      "4.3.3": {
+        "judul": "Struktur pengelola pasar (SNI 8152:2021)",
+        "isi": [
+          "a) Kepala Pasar; b) Bidang Administrasi dan Keuangan; c) Bidang Ketertiban dan Keamanan; d) Bidang Pemeliharaan, Kebersihan, dan Sanitasi; e) Bidang Pelayanan Pelanggan, Promosi, dan Pengembangan Komunitas."
+        ]
+      },
+      "4.3.4": {
+        "judul": "Pemberdayaan pedagang (SNI 8152:2021)",
+        "isi": [
+          "a) Sumber alternatif permodalan; b) Sumber pasokan dan stabilitas harga; c) Peningkatan kompetensi dan kapasitas pelayanan; d) Peningkatan PHBS; e) Prioritas ruang dagang bagi pedagang existing saat revitalisasi atau relokasi; f) Memperkuat gotong royong."
+        ]
+      }
+    },
+    "2025": {
+      "5.1.1": {
+        "judul": "Dokumen legalitas (SNI 8152:2025)",
+        "isi": [
+          "Setiap pasar rakyat harus memiliki bukti dokumen legalitas terkait operasional pasar rakyat dari instansi atau lembaga yang berwenang, minimal berupa Surat Keputusan (SK) Kepala Daerah tentang penetapan pengelolaan pasar rakyat."
+        ]
+      },
+      "5.1.2": {
+        "judul": "Lokasi pasar rakyat (SNI 8152:2025)",
+        "isi": [
+          "a) Mempunyai batas wilayah yang jelas antara pasar rakyat dan lingkungannya.",
+          "b) Jalan menuju pasar mudah diakses dan didukung transportasi umum sehingga menjamin kelancaran kegiatan bongkar muat dan distribusi.",
+          "c) Tidak terletak di daerah rawan bencana alam (tanah longsor, banjir, gelombang pasang).",
+          "d) Jauh dari fasilitas berpotensi membahayakan seperti pabrik atau gudang bahan kimia berbahaya atau TPA sampah atau limbah kimia."
+        ]
+      },
+      "5.1.3": {
+        "judul": "Kebersihan, kesehatan, dan kenyamanan (SNI 8152:2025)",
+        "isi": [
+          "a) Bebas dari vektor dan binatang pembawa penyakit serta tempat perindukannya.",
+          "b) Tidak ada genangan, tidak berbau, tidak berdebu, dan tidak kumuh.",
+          "c) Penjualan makanan siap saji dalam wadah yang tertutup.",
+          "d) Tersedia tempat penyimpanan bahan pangan yang membutuhkan suhu rendah sesuai dengan jenis komoditas.",
+          "e) Peralatan yang kontak langsung dengan bahan pangan memenuhi aspek higiene dan sanitasi.",
+          "f) Bahan pangan yang dijual tidak bersentuhan langsung dengan lantai.",
+          "g) Tersedia tempat untuk pencucian bahan pangan dan peralatan.",
+          "h) Tersedia tempat cuci tangan dilengkapi dengan sabun dan air mengalir minimal berada pada zona bahan pangan basah dan siap saji.",
+          "i) Tersedia area sanitasi.",
+          "j) Penataan sirkulasi yang memudahkan pengunjung dapat bergerak dengan leluasa."
+        ]
+      },
+      "5.2.1": {
+        "judul": "Ruang dagang (SNI 8152:2025)",
+        "isi": [
+          "a) Toko, kios, los, dan ruang dagang temporer berada pada area yang sudah ditentukan dan tidak mengganggu akses keluar dan masuk pasar rakyat.",
+          "b) Ruang dagang temporer tidak menutupi pandangan toko, kios, atau los.",
+          "c) Ukuran luas minimal kios atau toko adalah 4 m² dan luas minimal los adalah 2 m²."
+        ]
+      },
+      "5.2.2.1": {
+        "judul": "Aksesibilitas (SNI 8152:2025)",
+        "isi": [
+          "a) Seluruh fasilitas dapat diakses dan dimanfaatkan oleh semua orang termasuk penyandang disabilitas dan lansia.",
+          "b) Akses kendaraan bongkar muat barang berada di lokasi yang tidak menimbulkan kemacetan.",
+          "c) Pintu masuk dan sirkulasi disediakan untuk menjamin ketercapaian semua fasilitas di dalam pasar rakyat, termasuk menanggulangi bahaya kebakaran dan bencana."
+        ]
+      },
+      "5.2.2.2": {
+        "judul": "Zonasi (SNI 8152:2025)",
+        "isi": [
+          "a) Terpisah sesuai jenis komoditas: bahan pangan basah, bahan pangan kering, siap saji, dan nonpangan; serta unggas hidup dan bahan pangan nonhalal (apabila ada) untuk mencegah kontaminasi silang.",
+          "b) Memiliki jalur mudah diakses untuk seluruh konsumen dan tidak menimbulkan penumpukan orang.",
+          "c) Tersedia papan nama yang menunjukkan keterangan zonasi."
+        ]
+      },
+      "5.2.2.3": {
+        "judul": "Area parkir (SNI 8152:2025)",
+        "isi": [
+          "a) Tersedia pemisah yang jelas antara area parkir dan wilayah ruang dagang.",
+          "b) Terpisah berdasarkan jenis kendaraan.",
+          "c) Memiliki tanda masuk dan keluar kendaraan yang jelas.",
+          "d) Tersedia tempat sampah yang tertutup."
+        ]
+      },
+      "5.2.2.4": {
+        "judul": "Area bongkar muat (SNI 8152:2025)",
+        "isi": [
+          "Tersedia area bongkar muat pada lokasi yang tidak mengganggu aksesibilitas, dapat berupa area khusus maupun menyatu dengan area parkir disertai penandaan."
+        ]
+      },
+      "5.2.2.5": {
+        "judul": "Koridor atau lorong (SNI 8152:2025)",
+        "isi": [
+          "Koridor atau lorong memberikan kemudahan sirkulasi dan aktivitas komunitas pasar rakyat termasuk penyandang disabilitas (min. 1,5 m untuk Tipe I–II dan min. 1 m untuk Tipe III–IV)."
+        ]
+      },
+      "5.2.3": {
+        "judul": "Fasilitas ukur, takar, atau timbang ulang dan sidang tera ulang (SNI 8152:2025)",
+        "isi": [
+          "a) Tersedia alat ukur, takar, atau timbang yang sudah ditera ulang dan masih berlaku disertai penandaan untuk pemeriksaan mandiri konsumen dan pedagang.",
+          "b) Tersedia area berlantai datar dan terlindung dari hujan untuk kegiatan sidang tera ulang oleh instansi berwenang."
+        ]
+      },
+      "5.2.4.1": {
+        "judul": "Kantor pengelola (SNI 8152:2025)",
+        "isi": [
+          "a) Ruangan tetap di dalam atau di luar area pasar rakyat.",
+          "b) Mudah dicapai dan disertai penandaan.",
+          "c) Menyimpan dokumentasi SOP yang mudah diakses."
+        ]
+      },
+      "5.2.4.2": {
+        "judul": "Toilet dan kamar mandi (SNI 8152:2025)",
+        "isi": [
+          "a) Terpisah antara laki-laki dan perempuan dilengkapi tanda atau simbol jelas.",
+          "b) Tersedia toilet penyandang disabilitas (khusus Tipe I dan Tipe II).",
+          "c) Tersedia jamban leher angsa, ventilasi dan pencahayaan baik, tempat cuci tangan dengan sabun dan air mengalir.",
+          "d) Limbah toilet dialirkan ke septic tank."
+        ]
+      },
+      "5.2.4.3": {
+        "judul": "Ruang ASI (SNI 8152:2025)",
+        "isi": [
+          "Merupakan ruangan tersendiri yang tertutup atau disekat dengan pintu yang dapat dikunci, disertai penandaan, dan memiliki akses ke air."
+        ]
+      },
+      "5.2.4.4": {
+        "judul": "Kamera pengawas / CCTV (SNI 8152:2025)",
+        "isi": [
+          "Ditempatkan untuk memantau kegiatan pasar rakyat dan dilarang ditempatkan pada wilayah bersifat pribadi seperti toilet atau kamar mandi dan ruang ASI."
+        ]
+      },
+      "5.2.4.5": {
+        "judul": "Area peribadatan (SNI 8152:2025)",
+        "isi": [
+          "Tersedia ruang atau area peribadatan yang memadai, mudah dijangkau, dan disertai penandaan."
+        ]
+      },
+      "5.2.4.6": {
+        "judul": "Area serbaguna (SNI 8152:2025)",
+        "isi": [
+          "Tersedia area serbaguna untuk kegiatan pertemuan atau aktivitas komunitas pasar rakyat."
+        ]
+      },
+      "5.2.4.7": {
+        "judul": "Area pemantauan mutu dan atau keamanan komoditas (SNI 8152:2025)",
+        "isi": [
+          "Dilengkapi fasilitas pendukung kerja (meja dan kursi), air, serta alat preparasi sampel dan alat uji cepat keamanan pangan (dapat mandiri atau koordinasi instansi berwenang)."
+        ]
+      },
+      "5.2.4.8": {
+        "judul": "Fasilitas P3K (SNI 8152:2025)",
+        "isi": [
+          "Tersedia sarana kesehatan untuk pengguna pasar rakyat minimal berupa perlengkapan Pertolongan Pertama Pada Kecelakaan (P3K)."
+        ]
+      },
+      "5.2.4.9": {
+        "judul": "Pos keamanan (SNI 8152:2025)",
+        "isi": [
+          "Tersedia pos keamanan yang memadai dan berpenandaan pada area pasar rakyat."
+        ]
+      },
+      "5.2.4.10": {
+        "judul": "Area merokok (SNI 8152:2025)",
+        "isi": [
+          "Tersedia area khusus merokok disertai penandaan (kecuali terdapat Perda larangan merokok di area pasar, maka ketentuan Perda tersebut diinformasikan)."
+        ]
+      },
+      "5.2.4.11": {
+        "judul": "Area penghijauan (SNI 8152:2025)",
+        "isi": [
+          "Tersedia area penghijauan yang memadai pada area pasar rakyat."
+        ]
+      },
+      "5.2.5": {
+        "judul": "Keselamatan dalam bangunan (SNI 8152:2025)",
+        "isi": [
+          "a) Prosedur keselamatan kondisi darurat atau bencana alam; b) Jalur evakuasi dan titik kumpul (assembly point) berpenandaan; c) Sistem pencegahan kebakaran berupa APAP (dan hidran air untuk Tipe I dan II)."
+        ]
+      },
+      "5.2.6": {
+        "judul": "Pencahayaan (SNI 8152:2025)",
+        "isi": [
+          "Tersedia prasarana pencahayaan yang baik sesuai dengan fungsi ruangan atau area."
+        ]
+      },
+      "5.2.7": {
+        "judul": "Sirkulasi udara (SNI 8152:2025)",
+        "isi": [
+          "Tersedia prasarana penghawaan atau sirkulasi udara yang baik sesuai dengan fungsi ruangan atau area."
+        ]
+      },
+      "5.2.8": {
+        "judul": "Drainase (SNI 8152:2025)",
+        "isi": [
+          "Saluran drainase memiliki kemiringan yang mencegah genangan air, mudah dibersihkan, dan tidak ada bangunan los atau kios di atas saluran drainase."
+        ]
+      },
+      "5.2.9": {
+        "judul": "Ketersediaan air (SNI 8152:2025)",
+        "isi": [
+          "a) Tersedia air tidak berbau dan tidak berwarna dalam jumlah cukup secara berkesinambungan; b) Tersedia instalasi air pada area bahan pangan basah; c) Diuji berkala setiap 6 bulan (Tipe I–II) atau 1 tahun (Tipe III–IV)."
+        ]
+      },
+      "5.2.10": {
+        "judul": "Pengelolaan limbah cair (SNI 8152:2025)",
+        "isi": [
+          "a) Limbah cair (grey water) diolah teknologi tepat guna sebelum ke saluran pembuangan umum; b) Limbah toilet (black water) ke septic tank; c) Diuji secara berkala."
+        ]
+      },
+      "5.2.11": {
+        "judul": "Pengelolaan sampah (SNI 8152:2025)",
+        "isi": [
+          "a) Tempat sampah terpilah kedap air dan tertutup min. di area parkir, koridor, kantor pengelola, dan toilet.",
+          "b) Tersedia alat angkut sampah.",
+          "c-f) TPS sampah tertutup, berlandasan permanen, terpisah dari ruang dagang dan jalur pengunjung.",
+          "g) Pemilahan sampah 3 jenis: organik, anorganik, dan B3.",
+          "h) Sampah diangkut minimal 1x24 jam ke TPA."
+        ]
+      },
+      "5.2.12": {
+        "judul": "Sarana teknologi informasi dan komunikasi (SNI 8152:2025)",
+        "isi": [
+          "Tersedia sarana TIK untuk penyebaran informasi pasar rakyat minimal berupa pengeras suara."
+        ]
+      },
+      "5.2.13": {
+        "judul": "Digitalisasi pasar rakyat (SNI 8152:2025)",
+        "isi": [
+          "Tersedia digitalisasi pengelolaan (e-retribusi) dan atau digitalisasi transaksi pembayaran menggunakan aplikasi yang mudah digunakan."
+        ]
+      },
+      "5.3.2": {
+        "judul": "Prosedur kerja / 13 SOP Wajib (SNI 8152:2025)",
+        "isi": [
+          "1. SOP Pemanfaatan Ruang Dagang | 2. SOP Retribusi | 3. SOP Ketertiban dan Keamanan | 4. SOP Pelayanan Informasi dan Pengaduan | 5. SOP Promosi Pasar Rakyat | 6. SOP Peningkatan Kompetensi Komunitas | 7. SOP Ketersediaan Air dan Limbah Cair | 8. SOP Kebersihan, Sampah dan Pemeliharaan Sarpras | 9. SOP Antisipasi Bencana | 10. SOP Koordinasi Syarat Kesehatan, Keamanan Pangan dan Mutu | 11. SOP Koordinasi Pengukuran Ulang dan Sidang Tera Ulang | 12. SOP Pengendalian Dokumen dan Arsip | 13. SOP Monitoring dan Evaluasi."
+        ]
+      },
+      "5.3.3": {
+        "judul": "Struktur organisasi pengelola (SNI 8152:2025)",
+        "isi": [
+          "Kepala Pasar Rakyat dan 4 Fungsi (Administrasi dan Keuangan; Ketertiban dan Keamanan; Pemeliharaan, Kebersihan dan Sanitasi; Pelayanan Pelanggan, Promosi dan Pengembangan Komunitas). Untuk keterbatasan SDM, 1 personel dapat merangkap lebih dari 1 fungsi."
+        ]
+      },
+      "5.3.4": {
+        "judul": "Pemberdayaan pedagang (SNI 8152:2025)",
+        "isi": [
+          "Alternatif permodalan, pasokan dan stabilitas harga, pembinaan atau pelatihan kompetensi dan PHBS min. 1 kali dalam 1 tahun, prioritas ruang dagang saat revitalisasi atau relokasi, dan penguatan gotong royong."
+        ]
+      }
+    }
+  },
+  "sop_2021": [
+    "1. [Lingkup Manajemen Pengelolaan dan Pengembangan SDM] SOP Pemanfaatan dan pemeliharaan ruang dagang serta penarikan retribusi",
+    "2. [Lingkup Manajemen Pengelolaan dan Pengembangan SDM] SOP Ketertiban dan keamanan pasar",
+    "3. [Lingkup Manajemen Pengelolaan dan Pengembangan SDM] SOP Pelayanan informasi dan pengaduan",
+    "4. [Lingkup Manajemen Pengelolaan dan Pengembangan SDM] SOP Digitalisasi dan aktivasi pasar",
+    "5. [Lingkup Manajemen Pengelolaan dan Pengembangan SDM] SOP Pemberdayaan komunitas pasar",
+    "6. [Lingkup Pengelolaan dan Pemeliharaan Sarpras] SOP Pengelolaan air bersih dan air limbah",
+    "7. [Lingkup Pengelolaan dan Pemeliharaan Sarpras] SOP Kebersihan pasar",
+    "8. [Lingkup Pengelolaan dan Pemeliharaan Sarpras] SOP Pengelolaan sampah dan pemeliharaan sarana dan prasarana lainnya",
+    "9. [Lingkup Pengelolaan dan Pemeliharaan Sarpras] SOP Antisipasi bencana",
+    "10. [Lingkup Pemantauan Mutu dan Keamanan Komoditas] SOP Koordinasi dalam pengendalian syarat kesehatan, keamanan pangan, dan mutu komoditas",
+    "11. [Lingkup Pemantauan Mutu dan Keamanan Komoditas] SOP Koordinasi dalam pengukuran ulang komoditas dan sidang tera atau tera ulang",
+    "12. [Lingkup Pengelolaan Berkelanjutan] SOP Pengendalian dokumen dan rekaman",
+    "13. [Lingkup Pengelolaan Berkelanjutan] SOP Audit internal",
+    "14. [Lingkup Pengelolaan Berkelanjutan] SOP Tinjauan manajemen"
+  ],
+  "sop_2025": [
+    "1. SOP Pemanfaatan Ruang Dagang",
+    "2. SOP Retribusi",
+    "3. SOP Ketertiban dan Keamanan",
+    "4. SOP Pelayanan Informasi dan Pengaduan",
+    "5. SOP Promosi Pasar Rakyat",
+    "6. SOP Peningkatan Kompetensi Komunitas Pasar Rakyat",
+    "7. SOP Ketersediaan Air dan Pengelolaan Limbah Cair",
+    "8. SOP Kebersihan Pasar, Pengelolaan Sampah, dan Pemeliharaan Sarana dan Prasarana Lainnya",
+    "9. SOP Antisipasi Bencana",
+    "10. SOP Koordinasi dalam Pengendalian Syarat Kesehatan, Keamanan Pangan, dan Mutu Komoditas Pasar Rakyat",
+    "11. SOP Koordinasi dalam Pengukuran Ulang Komoditas dan Sidang Tera Ulang",
+    "12. SOP Pengendalian Dokumen dan Arsip",
+    "13. SOP Monitoring dan Evaluasi"
+  ],
+  "definisi": [
+    { "istilah": "Pasar rakyat", "k2021": "2.1", "k2025": "3.1", "arti": "Tempat usaha dengan lokasi tetap berupa sejumlah toko, kios, los, dan atau ruang dagang temporer dengan pengelolaan tertentu yang menjadi tempat jual beli dengan proses tawar-menawar." },
+    { "istilah": "Fasilitas ukur, takar, atau timbang ulang (Pos ukur ulang)", "k2021": "2.5", "k2025": "3.5", "arti": "Alat ukur, alat takar, atau alat timbang bertanda tera sah untuk pemeriksaan barang secara mandiri oleh konsumen dan atau pedagang." },
+    { "istilah": "Sidang tera ulang", "k2021": "2.6", "k2025": "3.6", "arti": "Pelaksanaan tera ulang terhadap UTTP yang dikumpulkan di tempat tertentu atau layanan tera ulang keliling oleh instansi berwenang." },
+    { "istilah": "Toko", "k2021": "2.7", "k2025": "3.7", "arti": "Ruang dagang berdinding pemisah yang berlokasi menghadap jalan umum maupun jalan di lingkungan pasar rakyat (termasuk ruko)." },
+    { "istilah": "Kios", "k2021": "2.8", "k2025": "3.8", "arti": "Ruang dagang berdinding pemisah yang berlokasi di dalam pasar rakyat." },
+    { "istilah": "Los", "k2021": "2.9", "k2025": "3.9", "arti": "Ruang dagang yang bersifat tetap dan terbuka, dapat dilengkapi dengan meja." },
+    { "istilah": "Ruang dagang temporer (Jongko/konter/pelataran/tenda)", "k2021": "2.10", "k2025": "3.10", "arti": "Ruang dagang selain toko, kios, dan los berupa jongko, konter, pelataran, tenda, hamparan, atau dasaran." },
+    { "istilah": "Zonasi", "k2021": "2.12", "k2025": "3.12", "arti": "Pembagian area ruang dagang di pasar rakyat sesuai dengan jenis komoditas yang diperdagangkan." },
+    { "istilah": "Ruang ASI", "k2021": "2.18", "k2025": "3.18", "arti": "Ruangan yang dilengkapi dengan sarana untuk menyusui bayi dan memerah ASI." },
+    { "istilah": "Area pemantauan mutu dan keamanan komoditas", "k2021": "-", "k2025": "3.21", "arti": "Area yang digunakan petugas kompeten untuk memantau mutu dan atau keamanan komoditas pasar rakyat." },
+    { "istilah": "Fasilitas P3K (Pos pelayanan kesehatan)", "k2021": "2.21", "k2025": "3.22", "arti": "Sarana kesehatan yang disediakan untuk komunitas pasar rakyat minimal Pertolongan Pertama Pada Kecelakaan (P3K)." },
+    { "istilah": "Area sanitasi (Ruang sanitasi)", "k2021": "2.23", "k2025": "3.24", "arti": "Area untuk melakukan pengelolaan serta penyimpanan bahan dan peralatan sanitasi." },
+    { "istilah": "Sampah mengandung B3", "k2021": "-", "k2025": "3.28", "arti": "Sampah mengandung bahan berbahaya dan beracun seperti lampu bekas, baterai bekas, kabel bekas, bekas kemasan pembersih lantai atau keramik, dan produk kedaluwarsa." },
+    { "istilah": "Digitalisasi pasar rakyat", "k2021": "2.27", "k2025": "3.29", "arti": "Pemanfaatan teknologi informasi dan komunikasi dalam pengelolaan (e-retribusi) dan atau proses transaksi di pasar rakyat." },
+    { "istilah": "Promosi pasar rakyat (Aktivasi pasar)", "k2021": "2.30", "k2025": "3.32", "arti": "Upaya yang dilakukan untuk menjaga keberlangsungan pasar rakyat dan meningkatkan minat belanja." }
+  ],
+  "kriteria": [
+    {
+      "no": "1",
+      "kategori": "Klasifikasi",
+      "nama": "Jumlah pedagang terdaftar",
+      "v2021": { "berlaku": true, "klausul": "3", "t1": ">750 orang", "t2": "501–750 orang", "t3": "250–500 orang", "t4": "<250 orang", "tingkat": "-", "norma": "Klasifikasi jumlah pedagang terdaftar sesuai Klausul 3 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "4", "t1": ">750 orang", "t2": "501–750 orang", "t3": "250–500 orang", "t4": "<250 orang", "tingkat": "-", "norma": "Klasifikasi jumlah pedagang terdaftar sesuai Klausul 4 SNI 8152:2025." }
+    },
+    {
+      "no": "2",
+      "kategori": "Persyaratan Umum",
+      "nama": "Dokumen legalitas",
+      "v2021": { "berlaku": true, "klausul": "4.1.1", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.1.1. Bukti dokumen legalitas operasional dari instansi berwenang atau SK Gubernur, Bupati, atau Wali Kota." },
+      "v2025": { "berlaku": true, "klausul": "5.1.1", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.1.1 pada SNI 8152:2025 (minimal SK Kepala Daerah). Dokumen dipastikan tersedia dan valid." }
+    },
+    {
+      "no": "3",
+      "kategori": "Persyaratan Umum",
+      "nama": "Lokasi pasar rakyat",
+      "v2021": { "berlaku": true, "klausul": "4.1.2", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Utama", "norma": "Lokasi Pasar sesuai dengan klausul 4.1.2 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.1.2", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.1.2 pada SNI 8152:2025." }
+    },
+    {
+      "no": "4",
+      "kategori": "Persyaratan Umum",
+      "nama": "Kebersihan, kesehatan, dan kenyamanan",
+      "v2021": { "berlaku": true, "klausul": "4.1.3", "t1": "Sesuai norma penilaian", "t2": "Sesuai norma penilaian", "t3": "Sesuai norma penilaian", "t4": "Sesuai norma penilaian", "tingkat": "Utama", "norma": "Sesuai klausul 4.1.3 SNI 8152:2021. Untuk poin a) dan b), adanya upaya untuk memenuhi persyaratan dianggap memenuhi." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Utama", "norma": "Memenuhi klausul 5.1.3 SNI 8152:2025. Untuk huruf a, b, c, e, f, dan j adanya upaya konsisten dianggap memenuhi." }
+    },
+    {
+      "no": "4a",
+      "kategori": "Persyaratan Umum",
+      "nama": "Tempat penyimpanan bahan pangan bersuhu rendah",
+      "v2021": { "berlaku": true, "klausul": "4.1.3", "t1": "Ada", "t2": "Ada", "t3": "-", "t4": "-", "tingkat": "Utama", "norma": "Sesuai klausul 4.1.3 kebersihan dan kesehatan (suhu beku maks. -18°C)." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "-", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.1.3 huruf d pada SNI 8152:2025." }
+    },
+    {
+      "no": "4b",
+      "kategori": "Persyaratan Umum",
+      "nama": "Tempat cuci tangan",
+      "v2021": { "berlaku": true, "klausul": "4.1.3", "t1": "Pintu masuk dan 4 lokasi berbeda", "t2": "Pintu masuk dan 3 lokasi berbeda", "t3": "Pintu masuk dan 2 lokasi berbeda", "t4": "Pintu masuk dan 2 lokasi berbeda", "tingkat": "Utama", "norma": "Sesuai klausul 4.1.3 dan 4.2.4.2 (sabun dan air mengalir atau hand sanitizer)." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Min. zona pangan basah dan siap saji", "t2": "Min. zona pangan basah dan siap saji", "t3": "Min. zona pangan basah dan siap saji", "t4": "Min. zona pangan basah dan siap saji", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.1.3 huruf h pada SNI 8152:2025." }
+    },
+    {
+      "no": "4c",
+      "kategori": "Persyaratan Umum",
+      "nama": "Tempat pencucian bahan pangan dan peralatan",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 persyaratan tempat pencucian bahan pangan dan peralatan belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.1.3 huruf g SNI 8152:2025. Adanya upaya konsisten dianggap memenuhi." }
+    },
+    {
+      "no": "4d",
+      "kategori": "Persyaratan Umum",
+      "nama": "Area sanitasi",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.10", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "-", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.4.10 (pengelolaan serta penyimpanan bahan dan peralatan sanitasi)." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.1.3 huruf i pada SNI 8152:2025." }
+    },
+    {
+      "no": "5",
+      "kategori": "Persyaratan Umum",
+      "nama": "Keamanan dan kenyamanan (2021)",
+      "v2021": { "berlaku": true, "klausul": "4.1.4", "t1": "Sesuai norma penilaian", "t2": "Sesuai norma penilaian", "t3": "Sesuai norma penilaian", "t4": "Sesuai norma penilaian", "tingkat": "Utama", "norma": "Sesuai klausul 4.1.4 SNI 8152:2021. Adanya upaya memenuhi persyaratan dianggap memenuhi." },
+      "v2025": { "berlaku": false, "catatan": "Pada SNI 8152:2025, persyaratan keamanan dihapuskan, sedangkan kenyamanan digabung ke klausul 5.1.3 (No. 4)." }
+    },
+    {
+      "no": "6",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Ukuran luas ruang dagang",
+      "v2021": { "berlaku": true, "klausul": "4.2.1", "t1": "Kios atau toko min. 2 m²; Los min. 1 m²", "t2": "Kios atau toko min. 2 m²; Los min. 1 m²", "t3": "Kios atau toko min. 2 m²; Los min. 1 m²", "t4": "Kios atau toko min. 2 m²; Los min. 1 m²", "tingkat": "Utama", "norma": "Ruang dagang memenuhi persyaratan klausul 4.2.1 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.1", "t1": "Kios atau toko min. 4 m²; Los min. 2 m²", "t2": "Kios atau toko min. 4 m²; Los min. 2 m²", "t3": "Kios atau toko min. 4 m²; Los min. 2 m²", "t4": "Kios atau toko min. 4 m²; Los min. 2 m²", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.1 SNI 8152:2025. Apabila ukuran tidak sesuai namun barang dagangan tertata rapi dan tidak menghalangi aksesibilitas dianggap memenuhi." }
+    },
+    {
+      "no": "7",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Akses kursi roda",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.1", "t1": "Ada", "t2": "Ada", "t3": "Ada, min. bidang miring masuk pasar", "t4": "Ada, min. bidang miring masuk pasar", "tingkat": "Penunjang", "norma": "Aksesibilitas memenuhi persyaratan klausul 4.2.2.1 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.1", "t1": "Ada", "t2": "Ada", "t3": "Ada, min. bidang miring masuk pasar", "t4": "Ada, min. bidang miring masuk pasar", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.2.1 huruf a pada SNI 8152:2025." }
+    },
+    {
+      "no": "8",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pintu masuk dan sirkulasi",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 persyaratan pintu masuk dan sirkulasi belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.1", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.2.1 huruf c pada SNI 8152:2025." }
+    },
+    {
+      "no": "9",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Jumlah fasilitas ukur, takar, atau timbang ulang",
+      "v2021": { "berlaku": true, "klausul": "4.2.3", "t1": "Minimal 2 Pos", "t2": "Minimal 2 Pos", "t3": "Minimal 2 Pos", "t4": "Minimal 1 Pos", "tingkat": "Utama", "norma": "Pos Ukur Ulang sesuai klausul 4.2.3 SNI 8152:2021. Untuk Tipe I, II, dan III: jika hanya tersedia 1 pos dinilai memenuhi." },
+      "v2025": { "berlaku": true, "klausul": "5.2.3", "t1": "Minimal 2 unit", "t2": "Minimal 2 unit", "t3": "Minimal 1 unit", "t4": "Minimal 1 unit", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.3 huruf a pada SNI 8152:2025." }
+    },
+    {
+      "no": "10",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area sidang tera ulang",
+      "v2021": { "berlaku": false, "catatan": "Persyaratan area sidang tera ulang belum diatur terpisah di tabel SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.3 huruf b SNI 8152:2025. Area tidak harus bersifat permanen." }
+    },
+    {
+      "no": "11",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Zonasi komoditas",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.2", "t1": "Pangan basah, kering, siap saji, non pangan", "t2": "Pangan basah, kering, siap saji, non pangan", "t3": "Pangan basah, kering, siap saji, non pangan", "t4": "Pangan basah, kering, siap saji, non pangan", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.2.2 SNI 8152:2021. 60% pemenuhan terhadap pembagian zonasi dinilai memenuhi." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.2", "t1": "Basah, kering, siap saji, nonpangan, unggas hidup dan nonhalal (jika ada)", "t2": "Basah, kering, siap saji, nonpangan, unggas hidup dan nonhalal (jika ada)", "t3": "Basah, kering, siap saji, nonpangan, unggas hidup dan nonhalal (jika ada)", "t4": "Basah, kering, siap saji, nonpangan, unggas hidup dan nonhalal (jika ada)", "tingkat": "Utama", "norma": "Sesuai klausul 5.2.2.2 SNI 8152:2025. 60% pemenuhan terhadap pembagian masing-masing zonasi dianggap memenuhi." }
+    },
+    {
+      "no": "12",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area parkir",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.3", "t1": "Proporsional luas lahan", "t2": "Proporsional luas lahan", "t3": "Proporsional luas lahan", "t4": "Proporsional luas lahan", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.2.3 SNI 8152:2021. 75% pemenuhan dinilai memenuhi (100 m² lahan untuk 1 mobil/8 m²)." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.2.3 pada SNI 8152:2025." }
+    },
+    {
+      "no": "13",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area bongkar muat barang",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.4", "t1": "Tersedia khusus (Ada*)", "t2": "Tersedia khusus (Ada*)", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.2.4 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.4", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.2.4 pada SNI 8152:2025." }
+    },
+    {
+      "no": "14",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Akses untuk masuk dan keluar kendaraan",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.1", "t1": "Terpisah (Ada*)", "t2": "Terpisah (Ada*)", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Aksesibilitas memenuhi persyaratan klausul 4.2.2.1 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.1", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.2.1 SNI 8152:2025. Akses masuk dan keluar kendaraan diberikan penandaan atau pemisahan jelas." }
+    },
+    {
+      "no": "15",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Lebar koridor atau lorong",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.5", "t1": "Min. 1,8 m (1,5 m*)", "t2": "Min. 1,8 m (1,5 m*)", "t3": "Min. 1,5 m (1 m*)", "t4": "Min. 1,2 m (1 m*)", "tingkat": "Utama", "norma": "Koridor atau gangway memenuhi persyaratan klausul 4.2.2.5 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.2.5", "t1": "Minimal 1,5 m", "t2": "Minimal 1,5 m", "t3": "Minimal 1 m", "t4": "Minimal 1 m", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.2.5 pada SNI 8152:2025." }
+    },
+    {
+      "no": "16",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Kantor pengelola",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.1", "t1": "Di dalam lokasi pasar", "t2": "Di dalam lokasi pasar", "t3": "Di dalam lokasi pasar", "t4": "Ada", "tingkat": "Utama", "norma": "Kantor pengelola memenuhi persyaratan klausul 4.2.4.1 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.1", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.1 pada SNI 8152:2025." }
+    },
+    {
+      "no": "17",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Lokasi toilet dan kamar mandi (terpisah L/P)",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.2", "t1": "Min. 2 lokasi berbeda", "t2": "Min. 2 lokasi berbeda", "t3": "Min. 1 lokasi", "t4": "Min. 1 lokasi", "tingkat": "Utama", "norma": "Toilet dan kamar mandi memenuhi persyaratan klausul 4.2.4.2 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.2", "t1": "Min. 2 lokasi berbeda", "t2": "Min. 2 lokasi berbeda", "t3": "Min. 1 lokasi", "t4": "Min. 1 lokasi", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.2 pada SNI 8152:2025." }
+    },
+    {
+      "no": "18",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Jumlah toilet",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.2", "t1": "Min. 4 P dan 4 W", "t2": "Min. 3 P dan 3 W", "t3": "Min. 2 P dan 2 W", "t4": "Min. 1 P dan 1 W", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.4.2. Bila hanya tersedia di 1 lokasi, tetap dinilai memenuhi." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.2", "t1": "Min. 4 L dan 4 P", "t2": "Min. 3 L dan 3 P", "t3": "Min. 2 L dan 2 P", "t4": "Min. 1 L dan 1 P", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.2 pada SNI 8152:2025." }
+    },
+    {
+      "no": "19",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Toilet penyandang disabilitas",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.4.2 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.2", "t1": "Ada", "t2": "Ada", "t3": "-", "t4": "-", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.4.2 pada SNI 8152:2025 (tidak dipersyaratkan Tipe III dan IV)." }
+    },
+    {
+      "no": "20",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Ruang ASI",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.3", "t1": "Min. 2 ruang (Ada*)", "t2": "Min. 1 ruang (Ada*)", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.4.3 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.3", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.4.3 pada SNI 8152:2025." }
+    },
+    {
+      "no": "21",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Kamera pengawas (CCTV)",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.4", "t1": "Min. 2 lokasi berbeda", "t2": "Min. 2 lokasi berbeda", "t3": "Min. 1 lokasi", "t4": "-", "tingkat": "Penunjang", "norma": "Pemasangan CCTV memenuhi persyaratan klausul 4.2.4.4 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.4", "t1": "Min. 2 lokasi berbeda", "t2": "Min. 2 lokasi berbeda", "t3": "Min. 1 lokasi", "t4": "-", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.4.4 pada SNI 8152:2025." }
+    },
+    {
+      "no": "22",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area peribadatan",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.5", "t1": "Min. 2 ruang (Ada*)", "t2": "Min. 1 ruang (Ada*)", "t3": "Min. 1 ruang (Ada*)", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.4.5 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.5", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.5 pada SNI 8152:2025." }
+    },
+    {
+      "no": "23",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area serbaguna",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.6", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "-", "tingkat": "Utama", "norma": "Dapat berbentuk permanen atau tidak (klausul 4.2.4.6)." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.6", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "-", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.6 pada SNI 8152:2025." }
+    },
+    {
+      "no": "24",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area pemantauan mutu dan atau keamanan komoditas",
+      "v2021": { "berlaku": false, "catatan": "Persyaratan area pemantauan mutu dan atau keamanan komoditas pasar rakyat belum diatur dalam SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.7", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.4.7 SNI 8152:2025. Area tidak harus bersifat permanen." }
+    },
+    {
+      "no": "25",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Fasilitas P3K",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.7", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.4.7 (Pos pelayanan kesehatan minimal P3K)." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.8", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.8 pada SNI 8152:2025." }
+    },
+    {
+      "no": "26",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pos keamanan",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.8", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.4.8 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.9", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.4.9 pada SNI 8152:2025." }
+    },
+    {
+      "no": "27",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area merokok",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.9", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.4.9. Memenuhi sesuai Perda setempat dan terdapat penandaan." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.10", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.4.10 SNI 8152:2025. Jika ada Perda larangan merokok di area pasar, tidak boleh disediakan area merokok dan Perda diinformasikan." }
+    },
+    {
+      "no": "28",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Area penghijauan",
+      "v2021": { "berlaku": true, "klausul": "4.2.4.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.4.11 mengacu kepada peraturan daerah dan atau pemerintah terkait." },
+      "v2025": { "berlaku": true, "klausul": "5.2.4.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.4.11 SNI 8152:2025. Adanya pohon peneduh atau perindang dalam pot dianggap memenuhi." }
+    },
+    {
+      "no": "29",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Lantai (2021)",
+      "v2021": { "berlaku": true, "klausul": "4.2.5", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Utama", "norma": "Lantai tidak licin, datar, mudah dibersihkan, area basah miring ke saluran pembuangan (klausul 4.2.5)." },
+      "v2025": { "berlaku": false, "catatan": "Pada SNI 8152:2025, persyaratan lantai yang masuk ke dalam elemen bangunan dihapuskan." }
+    },
+    {
+      "no": "30",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Tinggi meja tempat penjualan bahan pangan dari lantai",
+      "v2021": { "berlaku": true, "klausul": "4.2.5", "t1": "Minimal 60 cm", "t2": "Minimal 60 cm", "t3": "Minimal 60 cm", "t4": "Minimal 60 cm", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.5 (bahan tahan karat, bukan kayu, mudah dibersihkan)." },
+      "v2025": { "berlaku": true, "klausul": "5.1.3", "t1": "Minimal 60 cm", "t2": "Minimal 60 cm", "t3": "Minimal 60 cm", "t4": "Minimal 60 cm", "tingkat": "Penunjang", "norma": "Meja tempat penjualan untuk zonasi pangan basah dan pangan kering harus mudah dibersihkan." }
+    },
+    {
+      "no": "31",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Prosedur keselamatan kondisi darurat dan bencana alam",
+      "v2021": { "berlaku": true, "klausul": "4.2.6", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.6 SNI 8152:2021." },
+      "v2025": { "berlaku": false, "catatan": "Pada SNI 8152:2025, prosedur keselamatan darurat dan bencana alam sudah tercakup ke dalam SOP Antisipasi Bencana (No. 53)." }
+    },
+    {
+      "no": "32",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Jalur evakuasi dan titik kumpul",
+      "v2021": { "berlaku": true, "klausul": "4.2.6", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.6 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.5", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.5 huruf b pada SNI 8152:2025." }
+    },
+    {
+      "no": "33",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Alat pemadam api portabel (APAP)",
+      "v2021": { "berlaku": true, "klausul": "4.2.6", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.6 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.5", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.5 huruf c SNI 8152:2025. APAP dipastikan masih berlaku dan layak pakai." }
+    },
+    {
+      "no": "34",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Hidran air",
+      "v2021": { "berlaku": true, "klausul": "4.2.6", "t1": "Ada", "t2": "Ada", "t3": "-", "t4": "-", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.6 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.5", "t1": "Ada", "t2": "Ada", "t3": "-", "t4": "-", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.5 huruf c pada SNI 8152:2025." }
+    },
+    {
+      "no": "35",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pencahayaan",
+      "v2021": { "berlaku": true, "klausul": "4.2.7", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.7 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.6", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.6 pada SNI 8152:2025." }
+    },
+    {
+      "no": "36",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Sirkulasi udara",
+      "v2021": { "berlaku": true, "klausul": "4.2.8", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.8 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.7", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.7 pada SNI 8152:2025." }
+    },
+    {
+      "no": "37",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Drainase",
+      "v2021": { "berlaku": true, "klausul": "4.2.9", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Drainase memenuhi persyaratan klausul 4.2.9 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.8", "t1": "Sesuai persyaratan", "t2": "Sesuai persyaratan", "t3": "Sesuai persyaratan", "t4": "Sesuai persyaratan", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.8 pada SNI 8152:2025." }
+    },
+    {
+      "no": "38",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Ketersediaan air tidak berbau dan tidak berwarna",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 ketersediaan air yang tidak berbau dan tidak berwarna belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.2.9", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.9 huruf a pada SNI 8152:2025." }
+    },
+    {
+      "no": "39",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Instalasi air pada area bahan pangan basah",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 persyaratan instalasi air pada area bahan pangan basah belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.2.9", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.9 huruf b pada SNI 8152:2025." }
+    },
+    {
+      "no": "40",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pengujian kualitas air",
+      "v2021": { "berlaku": true, "klausul": "4.2.10", "t1": "Setiap 6 bulan", "t2": "Setiap 6 bulan", "t3": "Setiap 1 tahun", "t4": "Setiap 1 tahun", "tingkat": "Penunjang", "norma": "Penyediaan air bersih memenuhi persyaratan klausul 4.2.10 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.9", "t1": "Setiap 6 bulan", "t2": "Setiap 6 bulan", "t3": "Setiap 1 tahun", "t4": "Setiap 1 tahun", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.9 huruf c SNI 8152:2025. Jika terdapat upaya perbaikan atas hasil uji yang tidak sesuai baku mutu, dianggap memenuhi." }
+    },
+    {
+      "no": "41",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pengolahan limbah cair",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 persyaratan pengolahan limbah cair belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.2.10", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.10 huruf a dan b SNI 8152:2025. Adanya upaya pengolahan dianggap memenuhi." }
+    },
+    {
+      "no": "42",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pengujian limbah cair",
+      "v2021": { "berlaku": true, "klausul": "4.2.11", "t1": "Setiap 6 bulan", "t2": "Setiap 6 bulan", "t3": "Setiap 1 tahun", "t4": "Setiap 1 tahun", "tingkat": "Penunjang", "norma": "Pengelolaan air limbah memenuhi persyaratan klausul 4.2.11 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.10", "t1": "Setiap 6 bulan", "t2": "Setiap 6 bulan", "t3": "Setiap 1 tahun", "t4": "Setiap 1 tahun", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.10 huruf c SNI 8152:2025. Jika terdapat upaya perbaikan atas hasil uji yang tidak sesuai baku mutu, dianggap memenuhi." }
+    },
+    {
+      "no": "43",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Ketersediaan tempat sampah terpilah",
+      "v2021": { "berlaku": true, "klausul": "4.2.12", "t1": "Setiap unit dagang dan fasilitas pasar", "t2": "Setiap unit dagang dan fasilitas pasar", "t3": "Setiap unit dagang dan fasilitas pasar", "t4": "Setiap unit dagang dan fasilitas pasar", "tingkat": "Utama", "norma": "Pengelolaan sampah memenuhi persyaratan pada klausul 4.2.12 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.11", "t1": "Min. parkir, koridor, kantor dan toilet", "t2": "Min. parkir, koridor, kantor dan toilet", "t3": "Min. parkir, koridor, kantor dan toilet", "t4": "Min. parkir, koridor, kantor dan toilet", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.11 huruf a SNI 8152:2025. Khusus toilet, 1 tempat sampah tertutup pada masing-masing lokasi dianggap memenuhi." }
+    },
+    {
+      "no": "44",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Alat angkut sampah",
+      "v2021": { "berlaku": true, "klausul": "4.2.12", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Pengelolaan sampah memenuhi persyaratan pada klausul 4.2.12 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.2.11 huruf b pada SNI 8152:2025." }
+    },
+    {
+      "no": "45",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Tempat Penampungan Sementara (TPS) sampah",
+      "v2021": { "berlaku": true, "klausul": "4.2.12", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Pengelolaan sampah memenuhi persyaratan pada klausul 4.2.12 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.11 huruf c, d, e, f SNI 8152:2025. Adanya upaya konsisten untuk huruf d, e, f dianggap memenuhi." }
+    },
+    {
+      "no": "46",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pemilahan sampah (Organik, Anorganik, B3)",
+      "v2021": { "berlaku": true, "klausul": "4.2.12", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Pengelolaan sampah memenuhi persyaratan pada klausul 4.2.12 pada SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.11 huruf g SNI 8152:2025. Apabila terdapat upaya pemilahan sampah dianggap memenuhi." }
+    },
+    {
+      "no": "47",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Pengangkutan sampah (min. 1x24 jam ke TPA)",
+      "v2021": { "berlaku": false, "catatan": "Pada SNI 8152:2021 persyaratan pengangkutan sampah belum dimuat dalam Tabel Persyaratan Pasar Rakyat." },
+      "v2025": { "berlaku": true, "klausul": "5.2.11", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.2.11 huruf h SNI 8152:2025. Pengangkutan > 1x24 jam dianggap memenuhi bila kapasitas TPS mencukupi dan tidak bau menyengat." }
+    },
+    {
+      "no": "48",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Sarana teknologi informasi dan komunikasi",
+      "v2021": { "berlaku": true, "klausul": "4.2.13", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.13 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.12", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi persyaratan klausul 5.2.12 pada SNI 8152:2025." }
+    },
+    {
+      "no": "49",
+      "kategori": "Persyaratan Teknis",
+      "nama": "Digitalisasi pasar rakyat",
+      "v2021": { "berlaku": true, "klausul": "4.2.14", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Sesuai klausul 4.2.14 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.13", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Penunjang", "norma": "Memenuhi klausul 5.2.13 SNI 8152:2025. Jika terdapat upaya pengembangan digitalisasi pasar rakyat dianggap memenuhi." }
+    },
+    {
+      "no": "50",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Informasi identitas pedagang",
+      "v2021": { "berlaku": true, "klausul": "4.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Tersedia informasi identitas pedagang pasar." },
+      "v2025": { "berlaku": true, "klausul": "5.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Minimal berupa data identitas pedagang dan nomor penetapan pedagang yang dimiliki oleh pengelola pasar." }
+    },
+    {
+      "no": "51",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Informasi kisaran harga",
+      "v2021": { "berlaku": true, "klausul": "4.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Kisaran harga hanya untuk bahan pokok." },
+      "v2025": { "berlaku": true, "klausul": "5.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Informasi kisaran harga minimal untuk bahan pokok dan diperbarui secara berkala." }
+    },
+    {
+      "no": "52",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Informasi zonasi pasar (2021)",
+      "v2021": { "berlaku": true, "klausul": "4.2.2.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Tersedia informasi pembagian zonasi pasar." },
+      "v2025": { "berlaku": false, "catatan": "Pada SNI 8152:2025, persyaratan informasi zonasi pasar dihapuskan di bagian pengelolaan karena sudah tercakup di subpasal 5.2.2.2 poin c (No. 11)." }
+    },
+    {
+      "no": "53",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Prosedur kerja / SOP",
+      "v2021": { "berlaku": true, "klausul": "4.3.2", "t1": "Ada (14 SOP dalam 4 Lingkup)", "t2": "Ada (14 SOP dalam 4 Lingkup)", "t3": "Ada (14 SOP dalam 4 Lingkup)", "t4": "Ada (14 SOP dalam 4 Lingkup)", "tingkat": "Utama", "norma": "Sesuai klausul 4.3.2. Termasuk SOP yang dikeluarkan Pemda." },
+      "v2025": { "berlaku": true, "klausul": "5.3.2", "t1": "Ada (13 SOP)", "t2": "Ada (13 SOP)", "t3": "Ada (13 SOP)", "t4": "Ada (13 SOP)", "tingkat": "Utama", "norma": "Memenuhi persyaratan klausul 5.3.2 pada SNI 8152:2025 dan disertai bukti penerapan prosedur kerja/SOP." }
+    },
+    {
+      "no": "54",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Struktur organisasi pengelola",
+      "v2021": { "berlaku": true, "klausul": "4.3.3", "t1": "Kepala Pasar dan 4 Bidang", "t2": "Kepala Pasar dan 4 Bidang", "t3": "Kepala Pasar dan 4 Bidang", "t4": "Kepala Pasar dan 4 Bidang", "tingkat": "Utama", "norma": "Sesuai klausul 4.3.3 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.3.3", "t1": "Kepala Pasar dan 4 Fungsi", "t2": "Kepala Pasar dan 4 Fungsi", "t3": "Kepala Pasar dan 4 Fungsi", "t4": "Kepala Pasar dan 4 Fungsi", "tingkat": "Utama", "norma": "Memenuhi klausul 5.3.3 SNI 8152:2025. Untuk keterbatasan SDM, 1 personel dapat merangkap lebih dari 1 fungsi." }
+    },
+    {
+      "no": "55",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Jumlah pengelola (2021)",
+      "v2021": { "berlaku": true, "klausul": "4.3.3", "t1": "Minimal 5 orang", "t2": "Minimal 4 orang", "t3": "Minimal 3 orang", "t4": "Minimal 2 orang", "tingkat": "Utama", "norma": "Jumlah minimum personel pengelola berdasarkan tipe pasar." },
+      "v2025": { "berlaku": false, "catatan": "Pada SNI 8152:2025, persyaratan batas minimum jumlah pengelola dihapuskan." }
+    },
+    {
+      "no": "56",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Pelaksanaan sidang tera ulang",
+      "v2021": { "berlaku": true, "klausul": "4.2.3", "t1": "Min. 1 kali dalam 1 tahun", "t2": "Min. 1 kali dalam 1 tahun", "t3": "Min. 1 kali dalam 1 tahun", "t4": "Min. 1 kali dalam 1 tahun", "tingkat": "Utama", "norma": "Sesuai klausul 4.2.3 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.2.3", "t1": "Min. 1 kali dalam 1 tahun", "t2": "Min. 1 kali dalam 1 tahun", "t3": "Min. 1 kali dalam 1 tahun", "t4": "Min. 1 kali dalam 1 tahun", "tingkat": "Utama", "norma": "Dilengkapi dengan bukti pelaksanaan sidang tera ulang." }
+    },
+    {
+      "no": "57",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Program promosi pasar rakyat (Aktivasi pasar)",
+      "v2021": { "berlaku": true, "klausul": "4.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.3.2 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.3.2", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Dilaksanakan paling sedikit 1 kali dalam 1 tahun dan dilengkapi dengan bukti pelaksanaan program promosi pasar rakyat." }
+    },
+    {
+      "no": "58",
+      "kategori": "Persyaratan Pengelolaan",
+      "nama": "Program pemberdayaan pedagang",
+      "v2021": { "berlaku": true, "klausul": "4.3.4", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Sesuai klausul 4.3.2 dan 4.3.4 SNI 8152:2021." },
+      "v2025": { "berlaku": true, "klausul": "5.3.4", "t1": "Ada", "t2": "Ada", "t3": "Ada", "t4": "Ada", "tingkat": "Utama", "norma": "Memenuhi klausul 5.3.4 SNI 8152:2025. Pembinaan, sosialisasi, pelatihan, atau pendampingan min. 1 kali dalam 1 tahun disertai bukti pelaksanaan." }
+    }
+  ]
+}
