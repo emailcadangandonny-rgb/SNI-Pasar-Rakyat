@@ -6,7 +6,7 @@ import {
   PanelLeftClose, PanelLeftOpen, Award
 } from 'lucide-react';
 import masterData from './data/master-sni.json';
-import { exportToExcel, exportToWord } from './utils/exportHelper';
+import { exportToExcel, exportToWord, cleanNormaText } from './utils/exportHelper';
 
 const APP2_GAP_ANALYSIS_URL = import.meta.env.VITE_APP2_URL || '';
 const SHOW_GAP_ANALYSIS_LINK = Boolean(APP2_GAP_ANALYSIS_URL);
@@ -372,7 +372,7 @@ export default function App() {
             <div className="no-print flex flex-wrap items-center gap-1.5 shrink-0">
               <button
                 onClick={() => window.print()}
-                title="Cetak atau Simpan sebagai PDF"
+                title="Cetak atau Simpan sebagai PDF (A4 Landscape)"
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -609,11 +609,12 @@ export default function App() {
                 )}
               </div>
 
-              {/* TAMPILAN MOBILE */}
-              <div className="md:hidden space-y-2.5">
+              {/* TAMPILAN MOBILE (Disembunyikan saat cetak PDF) */}
+              <div className="print-hide-mobile md:hidden space-y-2.5">
                 {filteredKriteria.map((item) => {
                   const d = activeMenu === '2021' ? item.v2021 : item.v2025;
                   const isMutu3 = activeMenu === '2025' && MUTU_3_NOS.has(item.no);
+                  const cleanNorma = cleanNormaText(d.norma);
                   return (
                     <div key={item.no} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
@@ -667,10 +668,10 @@ export default function App() {
                         </div>
                       </div>
 
-                      {d.norma && (
+                      {cleanNorma && cleanNorma !== '-' && (
                         <div className="text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2">
                           <span className="font-bold text-slate-700">Norma: </span>
-                          {d.norma}
+                          {cleanNorma}
                         </div>
                       )}
                     </div>
@@ -678,9 +679,9 @@ export default function App() {
                 })}
               </div>
 
-              {/* TAMPILAN DESKTOP & LAPTOP */}
-              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-                <div className="overflow-x-auto">
+              {/* TAMPILAN DESKTOP, LAPTOP, DAN CETAK PDF */}
+              <div className="print-only-table hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                <div className="print-reset-scroll overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
                     <thead>
                       <tr className="bg-[#0F2942] text-white">
@@ -737,7 +738,7 @@ export default function App() {
                                 {d.tingkat}
                               </span>
                             </td>
-                            <td className="p-2.5 align-top text-slate-600 leading-relaxed">{d.norma}</td>
+                            <td className="p-2.5 align-top text-slate-600 leading-relaxed">{cleanNormaText(d.norma)}</td>
                           </tr>
                         );
                       })}
@@ -781,7 +782,7 @@ export default function App() {
           {/* SUB-TAB DEFINISI */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'definisi' && (
             <div className="space-y-2.5">
-              <div className="md:hidden space-y-2">
+              <div className="print-hide-mobile md:hidden space-y-2">
                 {masterData.definisi.map((def, i) => (
                   <div key={i} className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
                     <div className="flex items-center justify-between gap-2">
@@ -795,7 +796,7 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+              <div className="print-only-table hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#0F2942] text-white">
@@ -823,14 +824,13 @@ export default function App() {
           {/* 2. PERBANDINGAN 2021 VS 2025 */}
           {activeMenu === 'compare' && (
             <div className="space-y-3">
-              {/* Kotak Keterangan Skema Mutu 3 Khusus Versi 2025 */}
               <div className="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <strong>Catatan Skema Mutu 3 (Khusus SNI 8152:2025):</strong> Mencakup <strong>31 kriteria minimum</strong> (100% Utama Persyaratan Umum, 100% Utama Persyaratan Pengelolaan, serta 14 kriteria inti Persyaratan Teknis). Lencana <strong>Mutu 3</strong> ditampilkan khusus pada baris <strong>2025</strong>.
                 </div>
                 <button
                   onClick={() => setOnlyMutu3(!onlyMutu3)}
-                  className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                  className={`no-print shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
                     onlyMutu3
                       ? 'bg-emerald-700 text-white border-emerald-800'
                       : 'bg-white text-emerald-800 border-emerald-300 hover:bg-emerald-100'
@@ -847,7 +847,7 @@ export default function App() {
               </div>
 
               {/* TAMPILAN MOBILE PERBANDINGAN */}
-              <div className="md:hidden space-y-3">
+              <div className="print-hide-mobile md:hidden space-y-3">
                 {filteredKriteria.map((item) => {
                   const isMutu3 = MUTU_3_NOS.has(item.no);
                   return (
@@ -890,7 +890,7 @@ export default function App() {
                               <div><strong>III:</strong> {item.v2021.t3}</div>
                               <div><strong>IV:</strong> {item.v2021.t4}</div>
                             </div>
-                            <p className="text-slate-600 leading-relaxed">{item.v2021.norma}</p>
+                            <p className="text-slate-600 leading-relaxed">{cleanNormaText(item.v2021.norma)}</p>
                           </>
                         ) : (
                           <p className="italic text-slate-500">{item.v2021.catatan}</p>
@@ -932,7 +932,7 @@ export default function App() {
                               <div><strong>III:</strong> {item.v2025.t3}</div>
                               <div><strong>IV:</strong> {item.v2025.t4}</div>
                             </div>
-                            <p className="text-slate-700 leading-relaxed">{item.v2025.norma}</p>
+                            <p className="text-slate-700 leading-relaxed">{cleanNormaText(item.v2025.norma)}</p>
                           </>
                         ) : (
                           <p className="italic text-rose-700">{item.v2025.catatan}</p>
@@ -943,9 +943,9 @@ export default function App() {
                 })}
               </div>
 
-              {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN */}
-              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-                <div className="overflow-x-auto">
+              {/* TAMPILAN DESKTOP, LAPTOP, DAN CETAK PDF PERBANDINGAN */}
+              <div className="print-only-table hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                <div className="print-reset-scroll overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
                     <thead>
                       <tr className="bg-[#0F2942] text-white">
@@ -998,7 +998,7 @@ export default function App() {
                                         {item.v2021.klausul}
                                       </button>
                                     )}
-                                    <span>{item.v2021.norma}</span>
+                                    <span>{cleanNormaText(item.v2021.norma)}</span>
                                   </td>
                                 </>
                               ) : (
@@ -1037,7 +1037,7 @@ export default function App() {
                                         {item.v2025.klausul}
                                       </button>
                                     )}
-                                    <span>{item.v2025.norma}</span>
+                                    <span>{cleanNormaText(item.v2025.norma)}</span>
                                   </td>
                                 </>
                               ) : (
@@ -1061,7 +1061,7 @@ export default function App() {
           <p className="max-w-3xl mx-auto leading-relaxed">
             Referensi SNI 8152:2021 dan SNI 8152:2025 — Disusun untuk keperluan referensi kerja pribadi (bukan publikasi resmi instansi). Acuan resmi tetap merujuk pada naskah standar yang ditetapkan oleh Badan Standardisasi Nasional (BSN).
           </p>
-          <p className="text-[10px] text-slate-400/90">
+          <p className="no-print text-[10px] text-slate-400/90">
             created by{' '}
             <a
               href="https://instagram.com/donnyadityawarman"

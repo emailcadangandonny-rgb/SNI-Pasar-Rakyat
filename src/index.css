@@ -1,14 +1,68 @@
 @import "tailwindcss";
 
+/* =========================================================
+   ATURAN KHUSUS CETAK / SIMPAN PDF (A4 LANDSCAPE RAPI)
+   ========================================================= */
 @media print {
   @page {
     size: A4 landscape;
-    margin: 10mm;
+    margin: 10mm 12mm;
   }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .no-print {
     display: none !important;
   }
-  body {
-    background: white !important;
+
+  /* Paksa tampilan tabel desktop muncul saat cetak meski dari HP */
+  .print-only-table {
+    display: block !important;
+  }
+
+  .print-hide-mobile {
+    display: none !important;
+  }
+
+  /* Lepaskan overflow & sticky agar tabel mengalir utuh ke samping dan bawah */
+  .print-reset-scroll {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr,
+  tbody {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th,
+  td {
+    position: static !important;
+    box-shadow: none !important;
+    padding: 5px 6px !important;
+    font-size: 8.5pt !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  th {
+    background-color: #0f2942 !important;
+    color: #ffffff !important;
   }
 }

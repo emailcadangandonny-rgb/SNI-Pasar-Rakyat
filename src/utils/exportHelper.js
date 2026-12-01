@@ -15,6 +15,18 @@ import {
 } from 'docx';
 import { saveAs } from 'file-saver';
 
+// Pangkas frasa berulang "pada SNI 8152:2021" / "pada SNI 8152:2025"
+export function cleanNormaText(text) {
+  if (!text) return '-';
+  return String(text)
+    .replace(/\s*(pada|sesuai|dalam|di)\s+SNI\s*8152\s*:\s*20(21|25)/gi, '')
+    .replace(/\s*SNI\s*8152\s*:\s*20(21|25)/gi, '')
+    .replace(/\s+,/g, ',')
+    .replace(/\s+\./g, '.')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 // ==========================================
 // 1. EXPORT KE EXCEL (.XLSX)
 // ==========================================
@@ -37,7 +49,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': d.t3 || '-',
         'Tipe IV (<250)': d.t4 || '-',
         'Tingkat Kesesuaian': d.tingkat || '-',
-        'Norma Penilaian': d.norma || '-',
+        'Norma Penilaian': cleanNormaText(d.norma),
       };
     });
     const ws1 = XLSX.utils.json_to_sheet(rowsPersyaratan);
@@ -81,7 +93,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': item.v2021.berlaku ? item.v2021.t3 : '',
         'Tipe IV (<250)': item.v2021.berlaku ? item.v2021.t4 : '',
         'Tingkat Kesesuaian': item.v2021.berlaku ? item.v2021.tingkat : '-',
-        'Norma Penilaian': item.v2021.berlaku ? item.v2021.norma : '-',
+        'Norma Penilaian': item.v2021.berlaku ? cleanNormaText(item.v2021.norma) : '-',
       });
       rowsCompare.push({
         No: item.no,
@@ -94,7 +106,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': item.v2025.berlaku ? item.v2025.t3 : '',
         'Tipe IV (<250)': item.v2025.berlaku ? item.v2025.t4 : '',
         'Tingkat Kesesuaian': item.v2025.berlaku ? item.v2025.tingkat : '-',
-        'Norma Penilaian': item.v2025.berlaku ? item.v2025.norma : '-',
+        'Norma Penilaian': item.v2025.berlaku ? cleanNormaText(item.v2025.norma) : '-',
       });
     });
 
@@ -173,7 +185,7 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
             makeCell(d.t3),
             makeCell(d.t4),
             makeCell(d.tingkat, { bold: true, align: AlignmentType.CENTER }),
-            makeCell(d.norma),
+            makeCell(cleanNormaText(d.norma)),
           ],
         })
       );
@@ -209,7 +221,7 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
               makeCell(item.v2021.t3),
               makeCell(item.v2021.t4),
               makeCell(item.v2021.tingkat, { bold: true, align: AlignmentType.CENTER }),
-              makeCell(item.v2021.norma),
+              makeCell(cleanNormaText(item.v2021.norma)),
             ],
           })
         );
@@ -238,7 +250,7 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
               makeCell(item.v2025.t3),
               makeCell(item.v2025.t4),
               makeCell(item.v2025.tingkat, { bold: true, align: AlignmentType.CENTER }),
-              makeCell(item.v2025.norma),
+              makeCell(cleanNormaText(item.v2025.norma)),
             ],
           })
         );
