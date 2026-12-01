@@ -15,6 +15,18 @@ import {
 } from 'docx';
 import { saveAs } from 'file-saver';
 
+// Daftar nomor kriteria Syarat Mutu 3 (Usulan SNI 8152:2025)
+const MUTU_3_NOS = new Set([
+  '2', '3', '4', '4a', '4b', '4c', '4d',
+  '11', '16', '17', '18', '22', '25', '26',
+  '32', '33', '35', '36', '37', '38', '43', '44', '45', '47',
+  '50', '51', '53', '54', '56', '57', '58'
+]);
+
+function checkMutu3(no) {
+  return MUTU_3_NOS.has(String(no));
+}
+
 // Pangkas frasa berulang "pada SNI 8152:2021" / "pada SNI 8152:2025"
 export function cleanNormaText(text) {
   if (!text) return '-';
@@ -39,7 +51,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
 
     const rowsPersyaratan = filteredKriteria.map((item) => {
       const d = item[vKey];
-      return {
+      const baseRow = {
         No: item.no,
         Kategori: item.kategori,
         Kriteria: item.nama,
@@ -49,15 +61,26 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': d.t3 || '-',
         'Tipe IV (<250)': d.t4 || '-',
         'Tingkat Kesesuaian': d.tingkat || '-',
-        'Norma Penilaian': cleanNormaText(d.norma),
       };
+      if (activeMenu === '2025') {
+        baseRow['Skema Mutu 3'] = checkMutu3(item.no) ? 'Ya (Mutu 3)' : '-';
+      }
+      baseRow['Norma Penilaian'] = cleanNormaText(d.norma);
+      return baseRow;
     });
+
     const ws1 = XLSX.utils.json_to_sheet(rowsPersyaratan);
-    ws1['!cols'] = [
-      { wch: 6 }, { wch: 22 }, { wch: 32 }, { wch: 10 },
-      { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 },
-      { wch: 18 }, { wch: 48 },
-    ];
+    ws1['!cols'] = activeMenu === '2025'
+      ? [
+          { wch: 6 }, { wch: 22 }, { wch: 32 }, { wch: 10 },
+          { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 },
+          { wch: 18 }, { wch: 14 }, { wch: 48 },
+        ]
+      : [
+          { wch: 6 }, { wch: 22 }, { wch: 32 }, { wch: 10 },
+          { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 },
+          { wch: 18 }, { wch: 48 },
+        ];
     XLSX.utils.book_append_sheet(wb, ws1, 'Persyaratan dan Norma');
 
     const sopList = activeMenu === '2021' ? masterData.sop_2021 : masterData.sop_2025;
@@ -93,6 +116,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': item.v2021.berlaku ? item.v2021.t3 : '',
         'Tipe IV (<250)': item.v2021.berlaku ? item.v2021.t4 : '',
         'Tingkat Kesesuaian': item.v2021.berlaku ? item.v2021.tingkat : '-',
+        'Skema Mutu 3': '-',
         'Norma Penilaian': item.v2021.berlaku ? cleanNormaText(item.v2021.norma) : '-',
       });
       rowsCompare.push({
@@ -106,6 +130,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
         'Tipe III (250-500)': item.v2025.berlaku ? item.v2025.t3 : '',
         'Tipe IV (<250)': item.v2025.berlaku ? item.v2025.t4 : '',
         'Tingkat Kesesuaian': item.v2025.berlaku ? item.v2025.tingkat : '-',
+        'Skema Mutu 3': item.v2025.berlaku && checkMutu3(item.no) ? 'Ya (Mutu 3)' : '-',
         'Norma Penilaian': item.v2025.berlaku ? cleanNormaText(item.v2025.norma) : '-',
       });
     });
@@ -114,7 +139,7 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
     ws['!cols'] = [
       { wch: 6 }, { wch: 22 }, { wch: 30 }, { wch: 8 }, { wch: 10 },
       { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 },
-      { wch: 18 }, { wch: 48 },
+      { wch: 18 }, { wch: 14 }, { wch: 48 },
     ];
     XLSX.utils.book_append_sheet(wb, ws, 'Perbandingan 2021 vs 2025');
     XLSX.writeFile(wb, 'Perbandingan_SNI_8152_2021_vs_2025.xlsx');
@@ -125,25 +150,53 @@ export function exportToExcel(activeMenu, filteredKriteria, masterData) {
 // 2. EXPORT KE WORD (.DOCX)
 // ==========================================
 function makeCell(text, options = {}) {
-  const { bold = false, bg = null, align = AlignmentType.LEFT, colSpan = 1, color = '000000' } = options;
+  const {
+    bold = false,
+    bg = null,
+    align = AlignmentType.LEFT,
+    colSpan = 1,
+    color = '000000',
+    subBadge = null,
+  } = options;
+
+  const paragraphs = [
+    new Paragraph({
+      alignment: align,
+      children: [
+        new TextRun({
+          text: String(text || '-'),
+          bold,
+          color,
+          size: 18,
+          font: 'Calibri',
+        }),
+      ],
+    }),
+  ];
+
+  if (subBadge) {
+    paragraphs.push(
+      new Paragraph({
+        alignment: align,
+        spacing: { before: 40 },
+        children: [
+          new TextRun({
+            text: subBadge,
+            bold: true,
+            color: '047857',
+            size: 16,
+            font: 'Calibri',
+          }),
+        ],
+      })
+    );
+  }
+
   return new TableCell({
     columnSpan: colSpan,
     shading: bg ? { fill: bg, type: ShadingType.CLEAR } : undefined,
     margins: { top: 80, bottom: 80, left: 100, right: 100 },
-    children: [
-      new Paragraph({
-        alignment: align,
-        children: [
-          new TextRun({
-            text: String(text || '-'),
-            bold,
-            color,
-            size: 18,
-            font: 'Calibri',
-          }),
-        ],
-      }),
-    ],
+    children: paragraphs,
   });
 }
 
@@ -175,16 +228,21 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
 
     filteredKriteria.forEach((item) => {
       const d = item[vKey];
+      const isMutu3 = activeMenu === '2025' && checkMutu3(item.no);
       tableRows.push(
         new TableRow({
           children: [
             makeCell(item.no, { align: AlignmentType.CENTER }),
-            makeCell(`${item.nama} (Klausul ${d.klausul || '-'})`, { bold: true }),
+            makeCell(item.nama, { bold: true }),
             makeCell(d.t1),
             makeCell(d.t2),
             makeCell(d.t3),
             makeCell(d.t4),
-            makeCell(d.tingkat, { bold: true, align: AlignmentType.CENTER }),
+            makeCell(d.tingkat, {
+              bold: true,
+              align: AlignmentType.CENTER,
+              subBadge: isMutu3 ? '[Mutu 3]' : null,
+            }),
             makeCell(cleanNormaText(d.norma)),
           ],
         })
@@ -209,6 +267,8 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
     );
 
     filteredKriteria.forEach((item) => {
+      const isMutu3 = checkMutu3(item.no);
+
       if (item.v2021.berlaku) {
         tableRows.push(
           new TableRow({
@@ -249,7 +309,11 @@ export async function exportToWord(activeMenu, filteredKriteria, masterData) {
               makeCell(item.v2025.t2),
               makeCell(item.v2025.t3),
               makeCell(item.v2025.t4),
-              makeCell(item.v2025.tingkat, { bold: true, align: AlignmentType.CENTER }),
+              makeCell(item.v2025.tingkat, {
+                bold: true,
+                align: AlignmentType.CENTER,
+                subBadge: isMutu3 ? '[Mutu 3]' : null,
+              }),
               makeCell(cleanNormaText(item.v2025.norma)),
             ],
           })
