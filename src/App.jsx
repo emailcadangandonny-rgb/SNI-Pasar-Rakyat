@@ -99,7 +99,7 @@ export default function App() {
       if (activeMenu === '2021' && !item.v2021.berlaku) return false;
       if (activeMenu === '2025' && !item.v2025.berlaku) return false;
 
-      if (activeMenu === '2025' && onlyMutu3 && !MUTU_3_NOS.has(item.no)) {
+      if ((activeMenu === '2025' || activeMenu === 'compare') && onlyMutu3 && !MUTU_3_NOS.has(item.no)) {
         return false;
       }
 
@@ -168,7 +168,7 @@ export default function App() {
     {
       id: 'compare',
       label: 'Perbandingan dan Skema',
-      sub: `Komparasi ${masterData.kriteria.length} Kriteria`,
+      sub: `Komparasi ${masterData.kriteria.length} Kriteria dan Mutu 3`,
       icon: GitCompareArrows,
       group: 'Analisis Standar',
     },
@@ -264,7 +264,7 @@ export default function App() {
                       key={item.id}
                       onClick={() => {
                         setActiveMenu(item.id);
-                        if (item.id !== '2025') setOnlyMutu3(false);
+                        if (item.id === '2021') setOnlyMutu3(false);
                         setSidebarOpen(false);
                       }}
                       title={item.label}
@@ -345,7 +345,7 @@ export default function App() {
               key={tab.id}
               onClick={() => {
                 setActiveMenu(tab.id);
-                if (tab.id !== '2025') setOnlyMutu3(false);
+                if (tab.id === '2021') setOnlyMutu3(false);
               }}
               className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                 activeMenu === tab.id
@@ -364,7 +364,7 @@ export default function App() {
               <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {activeMenu === '2021' && 'SNI 8152:2021 — Pasar Rakyat (Kep. BSN No. 61/KEP/BSN/3/2021)'}
                 {activeMenu === '2025' && 'SNI 8152:2025 — Pasar Rakyat (Kep. BSN No. 628/KEP/BSN/11/2025)'}
-                {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Norma Penilaian (2021 vs 2025)'}
+                {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Skema Mutu 3 (2021 vs 2025)'}
               </h2>
               <p className="text-[11px] text-slate-500 mt-0.5">
                 Direktorat Standardisasi dan Pengendalian Mutu — Ditjen PKTN, Kementerian Perdagangan RI
@@ -485,7 +485,7 @@ export default function App() {
                     </button>
                   ))}
 
-                  {activeMenu === '2025' && (
+                  {(activeMenu === '2025' || activeMenu === 'compare') && (
                     <button
                       onClick={() => setOnlyMutu3(!onlyMutu3)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border transition-colors ${
@@ -495,7 +495,7 @@ export default function App() {
                       }`}
                     >
                       <Award className="w-3 h-3" />
-                      Mutu 3
+                      Khusus Syarat Mutu 3
                     </button>
                   )}
                 </div>
@@ -612,7 +612,7 @@ export default function App() {
                 )}
               </div>
 
-              {/* TAMPILAN MOBILE (KARTU VERTIKAL RAPI TANPA GESER KANAN-KIRI) */}
+              {/* TAMPILAN MOBILE */}
               <div className="md:hidden space-y-2.5">
                 {filteredKriteria.map((item) => {
                   const d = activeMenu === '2021' ? item.v2021 : item.v2025;
@@ -681,7 +681,7 @@ export default function App() {
                 })}
               </div>
 
-              {/* TAMPILAN DESKTOP & LAPTOP (TABEL LENGKAP) */}
+              {/* TAMPILAN DESKTOP & LAPTOP */}
               <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[11px]">
@@ -784,7 +784,6 @@ export default function App() {
           {/* SUB-TAB DEFINISI */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'definisi' && (
             <div className="space-y-2.5">
-              {/* Mobile Cards Definisi */}
               <div className="md:hidden space-y-2">
                 {masterData.definisi.map((def, i) => (
                   <div key={i} className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
@@ -799,7 +798,6 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Desktop Table Definisi */}
               <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -827,96 +825,123 @@ export default function App() {
 
           {/* 2. PERBANDINGAN 2021 VS 2025 */}
           {activeMenu === 'compare' && (
-            <div className="space-y-2.5">
-              <div className="text-xs text-slate-500">
-                Menampilkan <strong>{filteredKriteria.length}</strong> dari <strong>{masterData.kriteria.length}</strong> kriteria perbandingan SNI 8152:2021 dan SNI 8152:2025
+            <div className="space-y-3">
+              {/* Kotak Keterangan Skema Mutu 3 pada Perbandingan */}
+              <div className="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <strong>Skema Tahapan Awal — Mutu 3 (Usulan SNI 8152:2025):</strong> Mencakup <strong>31 kriteria minimum</strong> (100% Utama Persyaratan Umum, 100% Utama Persyaratan Pengelolaan, serta 14 kriteria inti Persyaratan Teknis).
+                </div>
+                <button
+                  onClick={() => setOnlyMutu3(!onlyMutu3)}
+                  className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                    onlyMutu3
+                      ? 'bg-emerald-700 text-white border-emerald-800'
+                      : 'bg-white text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                  }`}
+                >
+                  <Award className="w-3.5 h-3.5" />
+                  {onlyMutu3 ? 'Tampilkan Semua (62)' : 'Filter 31 Syarat Mutu 3'}
+                </button>
               </div>
 
-              {/* TAMPILAN MOBILE PERBANDINGAN (KARTU ATAS-BAWAH 2021 VS 2025) */}
+              <div className="text-xs text-slate-500">
+                Menampilkan <strong>{filteredKriteria.length}</strong> dari <strong>{masterData.kriteria.length}</strong> kriteria perbandingan SNI 8152:2021 dan SNI 8152:2025
+                {onlyMutu3 ? ' (Khusus Syarat Mutu 3)' : ''}
+              </div>
+
+              {/* TAMPILAN MOBILE PERBANDINGAN */}
               <div className="md:hidden space-y-3">
-                {filteredKriteria.map((item) => (
-                  <div key={item.no} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                        #{item.no}
-                      </span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
-                        {item.kategori.replace('Persyaratan ', '')}
-                      </span>
-                    </div>
-                    <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
-
-                    {/* Blok 2021 */}
-                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between">
-                        <span className="font-extrabold text-slate-700">SNI 8152:2021</span>
-                        {item.v2021.berlaku && (
-                          <div className="flex items-center gap-1">
-                            {item.v2021.klausul && (
-                              <button
-                                onClick={() => openClauseModal('2021', item.v2021.klausul)}
-                                className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800"
-                              >
-                                Klausul {item.v2021.klausul}
-                              </button>
-                            )}
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2021.tingkat)}`}>
-                              {item.v2021.tingkat}
-                            </span>
-                          </div>
+                {filteredKriteria.map((item) => {
+                  const isMutu3 = MUTU_3_NOS.has(item.no);
+                  return (
+                    <div key={item.no} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                          #{item.no}
+                        </span>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
+                          {item.kategori.replace('Persyaratan ', '')}
+                        </span>
+                        {isMutu3 && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Syarat Mutu 3
+                          </span>
                         )}
                       </div>
-                      {item.v2021.berlaku ? (
-                        <>
-                          <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-700">
-                            <div><strong>I:</strong> {item.v2021.t1}</div>
-                            <div><strong>II:</strong> {item.v2021.t2}</div>
-                            <div><strong>III:</strong> {item.v2021.t3}</div>
-                            <div><strong>IV:</strong> {item.v2021.t4}</div>
-                          </div>
-                          <p className="text-slate-600 leading-relaxed">{item.v2021.norma}</p>
-                        </>
-                      ) : (
-                        <p className="italic text-slate-500">{item.v2021.catatan}</p>
-                      )}
-                    </div>
+                      <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.nama}</h4>
 
-                    {/* Blok 2025 */}
-                    <div className="p-2.5 rounded-lg bg-teal-50/50 border border-teal-200 space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between">
-                        <span className="font-extrabold text-teal-900">SNI 8152:2025</span>
-                        {item.v2025.berlaku && (
-                          <div className="flex items-center gap-1">
-                            {item.v2025.klausul && (
-                              <button
-                                onClick={() => openClauseModal('2025', item.v2025.klausul)}
-                                className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-900"
-                              >
-                                Klausul {item.v2025.klausul}
-                              </button>
-                            )}
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
-                              {item.v2025.tingkat}
-                            </span>
-                          </div>
+                      {/* Blok 2021 */}
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
+                        <div className="flex items-center justify-between">
+                          <span className="font-extrabold text-slate-700">SNI 8152:2021</span>
+                          {item.v2021.berlaku && (
+                            <div className="flex items-center gap-1">
+                              {item.v2021.klausul && (
+                                <button
+                                  onClick={() => openClauseModal('2021', item.v2021.klausul)}
+                                  className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800"
+                                >
+                                  Klausul {item.v2021.klausul}
+                                </button>
+                              )}
+                              <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2021.tingkat)}`}>
+                                {item.v2021.tingkat}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        {item.v2021.berlaku ? (
+                          <>
+                            <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-700">
+                              <div><strong>I:</strong> {item.v2021.t1}</div>
+                              <div><strong>II:</strong> {item.v2021.t2}</div>
+                              <div><strong>III:</strong> {item.v2021.t3}</div>
+                              <div><strong>IV:</strong> {item.v2021.t4}</div>
+                            </div>
+                            <p className="text-slate-600 leading-relaxed">{item.v2021.norma}</p>
+                          </>
+                        ) : (
+                          <p className="italic text-slate-500">{item.v2021.catatan}</p>
                         )}
                       </div>
-                      {item.v2025.berlaku ? (
-                        <>
-                          <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-800">
-                            <div><strong>I:</strong> {item.v2025.t1}</div>
-                            <div><strong>II:</strong> {item.v2025.t2}</div>
-                            <div><strong>III:</strong> {item.v2025.t3}</div>
-                            <div><strong>IV:</strong> {item.v2025.t4}</div>
-                          </div>
-                          <p className="text-slate-700 leading-relaxed">{item.v2025.norma}</p>
-                        </>
-                      ) : (
-                        <p className="italic text-rose-700">{item.v2025.catatan}</p>
-                      )}
+
+                      {/* Blok 2025 */}
+                      <div className="p-2.5 rounded-lg bg-teal-50/50 border border-teal-200 space-y-1.5 text-[11px]">
+                        <div className="flex items-center justify-between">
+                          <span className="font-extrabold text-teal-900">SNI 8152:2025</span>
+                          {item.v2025.berlaku && (
+                            <div className="flex items-center gap-1">
+                              {item.v2025.klausul && (
+                                <button
+                                  onClick={() => openClauseModal('2025', item.v2025.klausul)}
+                                  className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-900"
+                                >
+                                  Klausul {item.v2025.klausul}
+                                </button>
+                              )}
+                              <span className={`text-[10px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
+                                {item.v2025.tingkat}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        {item.v2025.berlaku ? (
+                          <>
+                            <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-800">
+                              <div><strong>I:</strong> {item.v2025.t1}</div>
+                              <div><strong>II:</strong> {item.v2025.t2}</div>
+                              <div><strong>III:</strong> {item.v2025.t3}</div>
+                              <div><strong>IV:</strong> {item.v2025.t4}</div>
+                            </div>
+                            <p className="text-slate-700 leading-relaxed">{item.v2025.norma}</p>
+                          </>
+                        ) : (
+                          <p className="italic text-rose-700">{item.v2025.catatan}</p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* TAMPILAN DESKTOP & LAPTOP PERBANDINGAN */}
@@ -926,8 +951,8 @@ export default function App() {
                     <thead>
                       <tr className="bg-[#0F2942] text-white">
                         <th className="p-2.5 w-10 text-center sticky left-0 z-10 bg-[#0F2942]">No</th>
-                        <th className="p-2.5 min-w-[170px] max-w-[200px] sticky left-10 z-10 bg-[#0F2942] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
-                          Kriteria
+                        <th className="p-2.5 min-w-[175px] max-w-[210px] sticky left-10 z-10 bg-[#0F2942] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                          Kriteria dan Skema
                         </th>
                         <th className="p-2.5 w-14 text-center">Versi</th>
                         <th className="p-2.5 min-w-[95px]">Tipe I</th>
@@ -939,82 +964,92 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-300">
-                      {filteredKriteria.map((item) => (
-                        <React.Fragment key={item.no}>
-                          <tr className="bg-slate-50/60">
-                            <td rowSpan="2" className="p-2.5 font-bold text-slate-500 text-center align-top border-r border-slate-200 sticky left-0 z-10 bg-slate-50">
-                              {item.no}
-                            </td>
-                            <td rowSpan="2" className="p-2.5 align-top border-r border-slate-200 min-w-[170px] max-w-[200px] sticky left-10 z-10 bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">
-                              <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border mb-1 ${getKategoriBadge(item.kategori)}`}>
-                                {item.kategori.replace('Persyaratan ', '')}
-                              </span>
-                              <div className="font-bold text-slate-900 text-xs leading-snug">{item.nama}</div>
-                            </td>
-                            <td className="p-2 text-center font-bold bg-slate-200/70 text-slate-700">2021</td>
-                            {item.v2021.berlaku ? (
-                              <>
-                                <td className="p-2 align-top">{item.v2021.t1}</td>
-                                <td className="p-2 align-top">{item.v2021.t2}</td>
-                                <td className="p-2 align-top">{item.v2021.t3}</td>
-                                <td className="p-2 align-top">{item.v2021.t4}</td>
-                                <td className="p-2 align-top">
-                                  <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2021.tingkat)}`}>
-                                    {item.v2021.tingkat}
-                                  </span>
-                                </td>
-                                <td className="p-2 align-top text-slate-600">
-                                  {item.v2021.klausul && (
-                                    <button
-                                      onClick={() => openClauseModal('2021', item.v2021.klausul)}
-                                      className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 hover:bg-slate-700 hover:text-white mr-1 mb-0.5"
-                                    >
-                                      {item.v2021.klausul}
-                                    </button>
-                                  )}
-                                  <span>{item.v2021.norma}</span>
-                                </td>
-                              </>
-                            ) : (
-                              <td colSpan="6" className="p-2 italic text-slate-500 bg-slate-100/70">
-                                {item.v2021.catatan}
+                      {filteredKriteria.map((item) => {
+                        const isMutu3 = MUTU_3_NOS.has(item.no);
+                        return (
+                          <React.Fragment key={item.no}>
+                            <tr className="bg-slate-50/60">
+                              <td rowSpan="2" className="p-2.5 font-bold text-slate-500 text-center align-top border-r border-slate-200 sticky left-0 z-10 bg-slate-50">
+                                {item.no}
                               </td>
-                            )}
-                          </tr>
+                              <td rowSpan="2" className="p-2.5 align-top border-r border-slate-200 min-w-[175px] max-w-[210px] sticky left-10 z-10 bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">
+                                <div className="flex flex-wrap items-center gap-1 mb-1">
+                                  <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getKategoriBadge(item.kategori)}`}>
+                                    {item.kategori.replace('Persyaratan ', '')}
+                                  </span>
+                                  {isMutu3 && (
+                                    <span className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                      Mutu 3
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="font-bold text-slate-900 text-xs leading-snug">{item.nama}</div>
+                              </td>
+                              <td className="p-2 text-center font-bold bg-slate-200/70 text-slate-700">2021</td>
+                              {item.v2021.berlaku ? (
+                                <>
+                                  <td className="p-2 align-top">{item.v2021.t1}</td>
+                                  <td className="p-2 align-top">{item.v2021.t2}</td>
+                                  <td className="p-2 align-top">{item.v2021.t3}</td>
+                                  <td className="p-2 align-top">{item.v2021.t4}</td>
+                                  <td className="p-2 align-top">
+                                    <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2021.tingkat)}`}>
+                                      {item.v2021.tingkat}
+                                    </span>
+                                  </td>
+                                  <td className="p-2 align-top text-slate-600">
+                                    {item.v2021.klausul && (
+                                      <button
+                                        onClick={() => openClauseModal('2021', item.v2021.klausul)}
+                                        className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 hover:bg-slate-700 hover:text-white mr-1 mb-0.5"
+                                      >
+                                        {item.v2021.klausul}
+                                      </button>
+                                    )}
+                                    <span>{item.v2021.norma}</span>
+                                  </td>
+                                </>
+                              ) : (
+                                <td colSpan="6" className="p-2 italic text-slate-500 bg-slate-100/70">
+                                  {item.v2021.catatan}
+                                </td>
+                              )}
+                            </tr>
 
-                          <tr className="bg-white">
-                            <td className="p-2 text-center font-bold bg-teal-100/80 text-teal-900">2025</td>
-                            {item.v2025.berlaku ? (
-                              <>
-                                <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t1}</td>
-                                <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t2}</td>
-                                <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t3}</td>
-                                <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t4}</td>
-                                <td className="p-2 align-top">
-                                  <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
-                                    {item.v2025.tingkat}
-                                  </span>
+                            <tr className="bg-white">
+                              <td className="p-2 text-center font-bold bg-teal-100/80 text-teal-900">2025</td>
+                              {item.v2025.berlaku ? (
+                                <>
+                                  <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t1}</td>
+                                  <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t2}</td>
+                                  <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t3}</td>
+                                  <td className="p-2 align-top font-medium text-slate-900">{item.v2025.t4}</td>
+                                  <td className="p-2 align-top">
+                                    <span className={`inline-block text-[9px] px-1.5 py-0.5 rounded border ${getTingkatBadge(item.v2025.tingkat)}`}>
+                                      {item.v2025.tingkat}
+                                    </span>
+                                  </td>
+                                  <td className="p-2 align-top text-slate-700">
+                                    {item.v2025.klausul && (
+                                      <button
+                                        onClick={() => openClauseModal('2025', item.v2025.klausul)}
+                                        className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-300 hover:bg-teal-600 hover:text-white mr-1 mb-0.5"
+                                      >
+                                        {item.v2025.klausul}
+                                      </button>
+                                    )}
+                                    <span>{item.v2025.norma}</span>
+                                  </td>
+                                </>
+                              ) : (
+                                <td colSpan="6" className="p-2 italic text-rose-700 bg-rose-50/40">
+                                  {item.v2025.catatan}
                                 </td>
-                                <td className="p-2 align-top text-slate-700">
-                                  {item.v2025.klausul && (
-                                    <button
-                                      onClick={() => openClauseModal('2025', item.v2025.klausul)}
-                                      className="inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-300 hover:bg-teal-600 hover:text-white mr-1 mb-0.5"
-                                    >
-                                      {item.v2025.klausul}
-                                    </button>
-                                  )}
-                                  <span>{item.v2025.norma}</span>
-                                </td>
-                              </>
-                            ) : (
-                              <td colSpan="6" className="p-2 italic text-rose-700 bg-rose-50/40">
-                                {item.v2025.catatan}
-                              </td>
-                            )}
-                          </tr>
-                        </React.Fragment>
-                      ))}
+                              )}
+                            </tr>
+                          </React.Fragment>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
