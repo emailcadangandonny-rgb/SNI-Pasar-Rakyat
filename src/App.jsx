@@ -585,7 +585,7 @@ export default function App() {
                     <strong>Rujukan Dokumen Asli:</strong> Isi laman ini dirangkum dari naskah <strong>SNI 8152:2021</strong> dan <strong>SNI 8152:2025</strong>. Meskipun sudah disusun dan diperiksa ulang dengan teliti, kesalahan ketik tetap mungkin terjadi. <strong>Selalu pastikan kembali ke dokumen SNI asli terbitan Badan Standardisasi Nasional (BSN)</strong> sebelum digunakan untuk kebutuhan resmi.
                   </li>
                   <li>
-                    <strong>Sifat Dokumen Unduhan:</strong> Hasil pencarian dan berkas rangkuman yang diunduh (PDF, Word, dan Excel) hanya berfungsi sebagai <strong>bahan bacaan dan alat bantu kerja</strong>, bukan bukti penilaian atau sertifikat resmi.
+                    <strong>Sifat Dokumen Unduhan:</strong> Hasil pencarian dan berkas unduhan (PDF, Word, dan Excel) merupakan rekapitulasi praktis untuk memudahkan pembacaan, sehingga tetap perlu disandingkan dengan dokumen SNI aslinya.
                   </li>
                   <li>
                     <strong>Penilaian Resmi:</strong> Pemeriksaan dan penilaian pemenuhan SNI Pasar Rakyat secara resmi hanya dilakukan oleh lembaga atau pihak berwenang sesuai ketentuan yang berlaku.
