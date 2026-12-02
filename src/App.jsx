@@ -3,7 +3,7 @@ import {
   Search, ShieldCheck, Table2, GitCompareArrows,
   BookOpen, Menu, X, Copy, Check, ExternalLink, LogIn,
   PieChart, FileSpreadsheet, FileText, Printer,
-  PanelLeftClose, PanelLeftOpen, Award
+  PanelLeftClose, PanelLeftOpen, Award, Info, AlertTriangle
 } from 'lucide-react';
 import masterData from './data/master-sni.json';
 import { exportToExcel, exportToWord, cleanNormaText } from './utils/exportHelper';
@@ -172,6 +172,13 @@ export default function App() {
       icon: GitCompareArrows,
       group: 'Analisis Standar',
     },
+    {
+      id: 'about',
+      label: 'Tentang',
+      sub: 'Informasi Laman dan Penafian',
+      icon: Info,
+      group: 'Informasi',
+    },
   ];
 
   const tipeLabels = {
@@ -183,6 +190,7 @@ export default function App() {
   };
 
   const clauseDetail = getClauseDetail();
+  const isDataView = activeMenu === '2021' || activeMenu === '2025' || activeMenu === 'compare';
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-800 flex flex-col lg:flex-row font-sans antialiased">
@@ -191,7 +199,9 @@ export default function App() {
         <div className="flex items-center gap-2 font-bold text-sm truncate">
           <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
           <span className="truncate">
-            SNI Pasar Rakyat ({activeMenu === 'compare' ? '2021 vs 2025' : activeMenu})
+            {activeMenu === 'about'
+              ? 'Tentang Portal SNI Pasar Rakyat'
+              : `SNI Pasar Rakyat (${activeMenu === 'compare' ? '2021 vs 2025' : activeMenu})`}
           </span>
         </div>
         <button
@@ -247,7 +257,7 @@ export default function App() {
         </div>
 
         <nav className="flex-1 p-3 space-y-4 overflow-y-auto">
-          {['Referensi Standar', 'Analisis Standar'].map((grp) => (
+          {['Referensi Standar', 'Analisis Standar', 'Informasi'].map((grp) => (
             <div key={grp} className="space-y-1">
               {!sidebarCollapsed && (
                 <div className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -340,6 +350,7 @@ export default function App() {
             { id: '2021', label: 'SNI 2021' },
             { id: '2025', label: 'SNI 2025' },
             { id: 'compare', label: '2021 vs 2025' },
+            { id: 'about', label: 'Tentang' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -347,7 +358,7 @@ export default function App() {
                 setActiveMenu(tab.id);
                 if (tab.id === '2021') setOnlyMutu3(false);
               }}
-              className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
                 activeMenu === tab.id
                   ? 'bg-[#0F2942] text-white shadow-2xs'
                   : 'text-slate-600 hover:bg-white/60'
@@ -361,180 +372,229 @@ export default function App() {
         <header className="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3">
           <div className="max-w-full mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div className="min-w-0">
-              <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
+              <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug flex items-center gap-2">
                 {activeMenu === '2021' && 'SNI 8152:2021 — Pasar Rakyat (Kep. BSN No. 61/KEP/BSN/3/2021)'}
                 {activeMenu === '2025' && 'SNI 8152:2025 — Pasar Rakyat (Kep. BSN No. 628/KEP/BSN/11/2025)'}
                 {activeMenu === 'compare' && 'Perbandingan Persyaratan dan Norma Penilaian (2021 vs 2025)'}
+                {activeMenu === 'about' && (
+                  <>
+                    <span>Tentang Laman Ini</span>
+                    <Info className="w-4 h-4 text-teal-700 shrink-0" />
+                  </>
+                )}
               </h2>
             </div>
 
-            {/* TOMBOL UNDUH DOKUMEN (PDF, DOCX, XLSX) */}
-            <div className="no-print flex flex-wrap items-center gap-1.5 shrink-0">
-              <button
-                onClick={() => window.print()}
-                title="Cetak atau Simpan sebagai PDF (A4 Landscape)"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition-colors"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                PDF
-              </button>
-
-              <button
-                onClick={() => exportToWord(activeMenu, filteredKriteria, masterData)}
-                title="Unduh Dokumen Microsoft Word (.docx)"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Word
-              </button>
-
-              <button
-                onClick={() => exportToExcel(activeMenu, filteredKriteria, masterData)}
-                title="Unduh Spreadsheet Microsoft Excel (.xlsx)"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors"
-              >
-                <FileSpreadsheet className="w-3.5 h-3.5" />
-                Excel
-              </button>
-
-              {SHOW_GAP_ANALYSIS_LINK && (
-                <a
-                  href={APP2_GAP_ANALYSIS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F2942] hover:bg-teal-800 text-white text-xs font-bold transition-colors"
+            {/* TOMBOL UNDUH DOKUMEN (Hanya tampil pada tampilan tabel standar) */}
+            {isDataView && (
+              <div className="no-print flex flex-wrap items-center gap-1.5 shrink-0">
+                <button
+                  onClick={() => window.print()}
+                  title="Cetak atau Simpan sebagai PDF (A4 Landscape)"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition-colors"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-amber-400" />
-                  Gap Analysis
-                </a>
-              )}
-            </div>
-          </div>
-        </header>
+                  <Printer className="w-3.5 h-3.5" />
+                  PDF
+                </button>
 
-        {/* Toolbar Pencarian dan Filter */}
-        <div className="no-print bg-white border-b border-slate-200 px-3.5 sm:px-6 py-2.5">
-          <div className="max-w-full mx-auto space-y-2">
-            <div className="flex flex-col md:flex-row gap-2">
-              <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Cari nomor, kriteria, klausul (5.3.2), atau norma..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                <button
+                  onClick={() => exportToWord(activeMenu, filteredKriteria, masterData)}
+                  title="Unduh Dokumen Microsoft Word (.docx)"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  Word
+                </button>
+
+                <button
+                  onClick={() => exportToExcel(activeMenu, filteredKriteria, masterData)}
+                  title="Unduh Spreadsheet Microsoft Excel (.xlsx)"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                  Excel
+                </button>
+
+                {SHOW_GAP_ANALYSIS_LINK && (
+                  <a
+                    href={APP2_GAP_ANALYSIS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F2942] hover:bg-teal-800 text-white text-xs font-bold transition-colors"
                   >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
+                    <LogIn className="w-3.5 h-3.5 text-amber-400" />
+                    Gap Analysis
+                  </a>
                 )}
-              </div>
-
-              {(activeMenu === '2021' || activeMenu === '2025') && (
-                <div className="flex gap-1 overflow-x-auto pb-0.5">
-                  <button
-                    onClick={() => setSubTab('tabel')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
-                      subTab === 'tabel' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    Tabel Persyaratan
-                  </button>
-                  <button
-                    onClick={() => setSubTab('sop')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
-                      subTab === 'sop' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    {activeMenu === '2021' ? '14 SOP (4 Lingkup)' : '13 SOP Wajib'}
-                  </button>
-                  <button
-                    onClick={() => setSubTab('definisi')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
-                      subTab === 'definisi' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    Istilah dan Definisi
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {(activeMenu === 'compare' || subTab === 'tabel') && (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1">
-                  {['Semua', 'Persyaratan Umum', 'Persyaratan Teknis', 'Persyaratan Pengelolaan'].map((kat) => (
-                    <button
-                      key={kat}
-                      onClick={() => setSelectedKategori(kat)}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap ${
-                        selectedKategori === kat
-                          ? 'bg-teal-700 text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      {kat === 'Semua' ? 'Semua' : kat.replace('Persyaratan ', '')}
-                    </button>
-                  ))}
-
-                  {(activeMenu === '2025' || activeMenu === 'compare') && (
-                    <button
-                      onClick={() => setOnlyMutu3(!onlyMutu3)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border transition-colors ${
-                        onlyMutu3
-                          ? 'bg-emerald-600 text-white border-emerald-700'
-                          : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-                      }`}
-                    >
-                      <Award className="w-3 h-3" />
-                      Khusus Syarat Mutu 3 (2025)
-                    </button>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {activeMenu !== 'compare' && (
-                    <select
-                      value={selectedTipe}
-                      onChange={(e) => setSelectedTipe(e.target.value)}
-                      className="px-2 py-1 rounded-md text-[11px] font-semibold border border-slate-200 bg-white text-slate-700"
-                    >
-                      {Object.entries(tipeLabels).map(([k, v]) => (
-                        <option key={k} value={k}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-
-                  <div className="flex items-center gap-1">
-                    {['Semua', 'Utama', 'Penunjang'].map((t) => (
-                      <button
-                        key={t}
-                        onClick={() => setSelectedTingkat(t)}
-                        className={`px-2 py-1 rounded-md text-[11px] font-semibold ${
-                          selectedTingkat === t
-                            ? 'bg-slate-800 text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
             )}
           </div>
-        </div>
+        </header>
+
+        {/* Toolbar Pencarian dan Filter (Hanya tampil pada tampilan data standar) */}
+        {isDataView && (
+          <div className="no-print bg-white border-b border-slate-200 px-3.5 sm:px-6 py-2.5">
+            <div className="max-w-full mx-auto space-y-2">
+              <div className="flex flex-col md:flex-row gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Cari nomor, kriteria, klausul (5.3.2), atau norma..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-8 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {(activeMenu === '2021' || activeMenu === '2025') && (
+                  <div className="flex gap-1 overflow-x-auto pb-0.5">
+                    <button
+                      onClick={() => setSubTab('tabel')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
+                        subTab === 'tabel' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      Tabel Persyaratan
+                    </button>
+                    <button
+                      onClick={() => setSubTab('sop')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
+                        subTab === 'sop' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      {activeMenu === '2021' ? '14 SOP (4 Lingkup)' : '13 SOP Wajib'}
+                    </button>
+                    <button
+                      onClick={() => setSubTab('definisi')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
+                        subTab === 'definisi' ? 'bg-[#0F2942] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      Istilah dan Definisi
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {(activeMenu === 'compare' || subTab === 'tabel') && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1">
+                    {['Semua', 'Persyaratan Umum', 'Persyaratan Teknis', 'Persyaratan Pengelolaan'].map((kat) => (
+                      <button
+                        key={kat}
+                        onClick={() => setSelectedKategori(kat)}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap ${
+                          selectedKategori === kat
+                            ? 'bg-teal-700 text-white'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        }`}
+                      >
+                        {kat === 'Semua' ? 'Semua' : kat.replace('Persyaratan ', '')}
+                      </button>
+                    ))}
+
+                    {(activeMenu === '2025' || activeMenu === 'compare') && (
+                      <button
+                        onClick={() => setOnlyMutu3(!onlyMutu3)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border transition-colors ${
+                          onlyMutu3
+                            ? 'bg-emerald-600 text-white border-emerald-700'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                        }`}
+                      >
+                        <Award className="w-3 h-3" />
+                        Khusus Syarat Mutu 3 (2025)
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {activeMenu !== 'compare' && (
+                      <select
+                        value={selectedTipe}
+                        onChange={(e) => setSelectedTipe(e.target.value)}
+                        className="px-2 py-1 rounded-md text-[11px] font-semibold border border-slate-200 bg-white text-slate-700"
+                      >
+                        {Object.entries(tipeLabels).map(([k, v]) => (
+                          <option key={k} value={k}>
+                            {v}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+
+                    <div className="flex items-center gap-1">
+                      {['Semua', 'Utama', 'Penunjang'].map((t) => (
+                        <button
+                          key={t}
+                          onClick={() => setSelectedTingkat(t)}
+                          className={`px-2 py-1 rounded-md text-[11px] font-semibold ${
+                            selectedTingkat === t
+                              ? 'bg-slate-800 text-white'
+                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* ISI UTAMA */}
         <main className="flex-1 px-3.5 sm:px-6 py-4 max-w-full w-full mx-auto space-y-4">
+          {/* HALAMAN TENTANG LAMAN INI */}
+          {activeMenu === 'about' && (
+            <div className="max-w-3xl mx-auto space-y-4 py-1">
+              {/* Blok 1: Tujuan & Ruang Lingkup */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
+                <div className="flex items-center gap-2 text-[#0F2942]">
+                  <ShieldCheck className="w-5 h-5 text-teal-600 shrink-0" />
+                  <h3 className="text-base font-extrabold">Portal Referensi SNI Pasar Rakyat</h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <strong>Portal Referensi SNI Pasar Rakyat</strong> adalah alat bantu baca dan pencarian cepat untuk mempermudah pengelola pasar maupun masyarakat dalam memahami ketentuan <strong>SNI 8152:2021</strong> dan <strong>SNI 8152:2025</strong>. Melalui laman ini, Anda dapat menelusuri daftar persyaratan, melihat perbedaan aturan antarversi, membaca bunyi pasal rujukan, hingga mengunduh rangkumannya sebagai bahan bacaan dan persiapan pengelolaan pasar.
+                </p>
+              </div>
+
+              {/* Blok 2: Penafian (Disclaimer) */}
+              <div className="bg-white border border-slate-200 border-l-4 border-l-amber-400 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div className="flex items-center gap-2 text-slate-900">
+                  <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                  <h3 className="text-base font-extrabold">Penafian</h3>
+                </div>
+
+                <ol className="list-decimal pl-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <li>
+                    <strong>Inisiatif Pribadi:</strong> Laman ini dibuat secara mandiri sebagai alat bantu baca dan catatan kerja pribadi, <strong>bukan laman atau publikasi resmi</strong> dari instansi pemerintah mana pun.
+                  </li>
+                  <li>
+                    <strong>Rujukan Dokumen Asli:</strong> Isi laman ini dirangkum dari naskah <strong>SNI 8152:2021</strong> dan <strong>SNI 8152:2025</strong>. Meskipun sudah disusun dan diperiksa ulang dengan teliti, kesalahan ketik tetap mungkin terjadi. <strong>Selalu pastikan kembali ke dokumen SNI asli terbitan Badan Standardisasi Nasional (BSN)</strong> sebelum digunakan untuk kebutuhan resmi.
+                  </li>
+                  <li>
+                    <strong>Sifat Dokumen Unduhan:</strong> Hasil pencarian dan berkas rangkuman yang diunduh (PDF, Word, dan Excel) hanya berfungsi sebagai <strong>bahan bacaan dan alat bantu kerja</strong>, bukan bukti penilaian atau sertifikat resmi.
+                  </li>
+                  <li>
+                    <strong>Penilaian Resmi:</strong> Pemeriksaan dan penilaian pemenuhan SNI Pasar Rakyat secara resmi hanya dilakukan oleh lembaga atau pihak berwenang sesuai ketentuan yang berlaku.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          )}
+
           {/* PANEL REKAPITULASI UTAMA DAN PENUNJANG */}
           {(activeMenu === '2021' || activeMenu === '2025') && subTab === 'tabel' && (
             <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-xs space-y-3">
@@ -609,7 +669,7 @@ export default function App() {
                 )}
               </div>
 
-              {/* TAMPILAN MOBILE (Disembunyikan saat cetak PDF) */}
+              {/* TAMPILAN MOBILE */}
               <div className="print-hide-mobile md:hidden space-y-2.5">
                 {filteredKriteria.map((item) => {
                   const d = activeMenu === '2021' ? item.v2021 : item.v2025;
