@@ -2,9 +2,7 @@ name: Keep Alive Supabase gap-sni-pasar
 
 on:
   schedule:
-    # Berjalan otomatis setiap 3 hari sekali pada pukul 01:00 UTC (08:00 WIB)
     - cron: '0 1 */3 * *'
-  # Menyediakan tombol manual "Run workflow" di tab Actions untuk uji coba langsung
   workflow_dispatch:
 
 jobs:
@@ -15,8 +13,7 @@ jobs:
         run: |
           STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
             -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
 
           echo "HTTP Status Code dari Supabase: $STATUS_CODE"
 
