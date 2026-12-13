@@ -9,17 +9,17 @@ jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping REST API Supabase
+      - name: Ping Health Supabase
         run: |
           STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
-            -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+            -X GET "${{ secrets.SUPABASE_URL }}/auth/v1/health" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
 
           echo "HTTP Status Code dari Supabase: $STATUS_CODE"
 
           if [ "$STATUS_CODE" -ne 200 ]; then
-            echo "Ping gagal atau proyek sedang paused (Status: $STATUS_CODE)"
+            echo "Ping gagal (Status: $STATUS_CODE)"
             exit 1
           fi
 
-          echo "Ping berhasil! Timer 7 hari auto-pause Supabase telah di-reset."
+          echo "Ping berhasil! Proyek Supabase tetap aktif."
